@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>KML TEAM - Lật Hình</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    background:#081018;
+    color:#fff;
+    font-family:Arial,sans-serif;
+}
+
+button{
+    cursor:pointer;
+}
+
+.top-money{
+    position:fixed;
+    top:10px;
+    left:10px;
+    z-index:1000;
+    background:#111;
+    border:2px solid #00ff66;
+    border-radius:12px;
+    padding:8px 14px;
+    text-align:center;
+}
+
+.money{
+    color:#00ff66;
+    font-size:21px;
+    font-weight:bold;
+}
+
+#respawnBtn{
+    position:fixed;
+    top:78px;
+    left:10px;
+    z-index:1500;
+    padding:9px 13px;
+    border-radius:12px;
+    border:2px solid #ff4444;
+    background:#181818;
+    color:#fff;
+    font-weight:bold;
+}
+
+.circle{
+    position:fixed;
+    right:12px;
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    overflow:hidden;
+    border:3px solid #fff;
+    background:#000;
+    z-index:2000;
+}
+
+.circle img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+#codeBtn{top:12px;border-color:#ffd000}
+#eventBtn{top:80px;border-color:#ff3b3b}
+#giftBtn{top:148px;border-color:#ffd000}
+#howBtn{top:216px;border-color:#00d9ff}
+#infoBtn{top:284px;border-color:#ff7b00}
+
+#game{
+    width:94%;
+    max-width:430px;
+    margin:100px auto 30px;
+    text-align:center;
+}
+
+.mission-title{
+    background:#151515;
+    border:2px solid #fff;
+    border-radius:13px;
+    padding:12px;
+    font-weight:bold;
+}
+
+.mission-image{
+    width:120px;
+    height:120px;
+    margin:12px auto;
+    border-radius:15px;
+    overflow:hidden;
+    border:3px solid #fff;
+    background:#000;
+}
+
+.mission-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.choice{
+    position:relative;
+    width:100%;
+    aspect-ratio:1;
+    background:#000;
+    border:3px solid #fff;
+    border-radius:15px;
+    overflow:hidden;
+    user-select:none;
+}
+
+.real-image{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.cover{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    background:#050505;
+    z-index:5;
+    display:block;
+}
+
+.choice.open .cover{
+    display:none;
+}
+
+.choice.correct{
+    border-color:#00ff66;
+    box-shadow:0 0 18px #00ff66;
+}
+
+.choice.wrong{
+    border-color:red;
+    box-shadow:0 0 18px red;
+}
+
+.message{
+    min-height:30px;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.green{
+    color:#00ff66;
+}
+
+.red{
+    color:red;
+}
+
+.countdown{
+    min-height:30px;
+    margin-top:8px;
+    color:#ffd000;
+    font-size:21px;
+    font-weight:bold;
+}
+
+.action{
+    width:100%;
+    margin-top:10px;
+    padding:12px;
+    border:0;
+    border-radius:12px;
+    background:#00a844;
+    color:#fff;
+    font-weight:bold;
+}
+
+#restartBtn{
+    display:none;
+    background:#1565c0;
+    border:2px solid #42a5f5;
+}
+
+#restartBtn:disabled{
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,.88);
+    z-index:10000;
+    padding:15px;
+}
+
+.panel{
+    width:100%;
+    max-width:400px;
+    max-height:94vh;
+    overflow:auto;
+    background:#141c25;
+    border:3px solid #ffd000;
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+}
+
+.panel h2{
+    color:#ffd000;
+    margin-bottom:15px;
+}
+
+.close{
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    background:#333;
+    color:#fff;
+    border:0;
+    border-radius:12px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:13px;
+    background:#000;
+    color:#fff;
+    border:2px solid #555;
+    border-radius:12px;
+    text-align:center;
+    font-size:16px;
+}
+
+#codeResult{
+    min-height:28px;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.popup{
+    position:fixed;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:300px;
+    padding:20px;
+    background:#111;
+    border:3px solid #00ff66;
+    border-radius:20px;
+    text-align:center;
+    z-index:99999;
+    display:none;
+}
+
+.popup h2{
+    color:#00ff66;
+    margin-bottom:10px;
+}
+
+.popup img{
+    width:130px;
+    height:130px;
+    object-fit:cover;
+    border-radius:15px;
+    border:2px solid white;
+    display:block;
+    margin:auto;
+}
+
+.popup p{
+    margin-top:10px;
+    color:#00ff66;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.event-panel{
+    width:100%;
+    max-width:420px;
+    max-height:94vh;
+    overflow:auto;
+    background:#151515;
+    border:3px solid #ffd000;
+    border-radius:20px;
+    padding:18px;
+    text-align:center;
+}
+
+.event-panel h2{
+    color:#ffd000;
+}
+
+.event-target{
+    width:100px;
+    height:100px;
+    margin:12px auto;
+    border:3px solid white;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.event-target img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.progress{
+    color:#00ff66;
+    font-weight:bold;
+    font-size:20px;
+}
+
+.bar{
+    width:100%;
+    height:13px;
+    background:#222;
+    border-radius:10px;
+    overflow:hidden;
+    margin:10px 0;
+}
+
+.fill{
+    height:100%;
+    width:0%;
+    background:#00ff66;
+    transition:.2s;
+}
+
+.event-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.event-choice{
+    position:relative;
+    aspect-ratio:1;
+    border:3px solid white;
+    border-radius:14px;
+    overflow:hidden;
+    background:#000;
+}
+
+.event-choice img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.event-cover{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:5;
+}
+
+.event-choice.open .event-cover{
+    display:none;
+}
+
+.info-panel{
+    width:100%;
+    max-width:420px;
+    max-height:94vh;
+    overflow:auto;
+    background:#111923;
+    border:3px solid #ff7b00;
+    border-radius:22px;
+    padding:18px;
+    text-align:center;
+}
+
+.info-panel h2{
+    color:#ff9d32;
+    margin-bottom:15px;
+}
+
+.info-section{
+    background:#080d12;
+    border:2px solid #555;
+    border-radius:15px;
+    padding:15px;
+    margin-bottom:14px;
+}
+
+.info-section h3{
+    color:#ffd000;
+    margin-bottom:12px;
+}
+
+.info-text{
+    line-height:1.7;
+    font-size:14px;
+}
+
+.info-image-box{
+    width:100%;
+    min-height:170px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#050505;
+    border:2px solid #555;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.info-image-box img{
+    max-width:100%;
+    max-height:250px;
+    object-fit:contain;
+}
+
+.claim-btn{
+    background:#00a844;
+    border:2px solid #00ff66;
+    font-size:16px;
+}
+
+.claimed{
+    background:#333;
+    color:#aaa;
+    cursor:not-allowed;
+}
+
+.version{
+    margin-top:15px;
+    color:#aaa;
+    font-size:12px;
+    line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-money">
+    TIỀN
+    <div class="money" id="money">0</div>
+</div>
+
+<button id="respawnBtn">HỒI SINH -40</button>
+
+<div class="circle" id="codeBtn">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVC4Hvx_pChEzOaIh9KzVyvGoXOlQ45uua11AQD8oruA&s=10">
+</div>
+
+<div class="circle" id="eventBtn">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTdD6fF_hgPUyU4TslvIqQX-v9adT7SrrxT3DCGxgM9Q&s=10">
+</div>
+
+<div class="circle" id="giftBtn">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqfCICjvIA9IFgbs4Y0x6XoXPCmw66ghNSLXqqHnjg7029zrb8DhcJw8ynSugNKFe5exBkDbWRPDs0FGzGph0Tebt7jdiTB4ZRgmji&s&ec=121970951">
+</div>
+
+<div class="circle" id="howBtn">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRteg6QscNJDsXGxAxR0PLOqpyFCJH6PTn72121Lu6p-Q&s=10">
+</div>
+
+<div class="circle" id="infoBtn">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ61icobQvEKLwqtnkoFvcgSazhj-ABhIWV3r_eYB78YQ&s=10">
+</div>
+
+<div id="game">
+
+    <div class="mission-title" id="missionTitle">
+        NHIỆM VỤ
+    </div>
+
+    <div class="mission-image">
+        <img id="missionImage" alt="">
+    </div>
+
+    <div class="grid" id="gameGrid"></div>
+
+    <div class="message" id="gameMessage"></div>
+
+    <div class="countdown" id="gameCountdown"></div>
+
+    <button id="restartBtn" class="action">
+        CHƠI LẠI
+    </button>
+
+</div>
+
+<div class="overlay" id="codeOverlay">
+    <div class="panel">
+
+        <h2>NHẬP CODE</h2>
+
+        <input
+            id="codeInput"
+            placeholder="NHẬP CODE"
+            autocomplete="off">
+
+        <button class="action" id="redeem">
+            NHẬN THƯỞNG
+        </button>
+
+        <div id="codeResult"></div>
+
+        <button class="close" id="closeCode">
+            ĐÓNG
+        </button>
+
+    </div>
+</div>
+
+<div class="overlay" id="eventOverlay">
+    <div class="event-panel">
+
+        <h2>EVENT</h2>
+
+        <p>
+            CHỌN ĐÚNG HÌNH NHIỆM VỤ
+            <br>
+            MỖI LẦN ĐÚNG +1 TIẾN ĐỘ
+        </p>
+
+        <div class="event-target">
+            <img id="eventTarget" alt="">
+        </div>
+
+        <div class="progress" id="eventProgress">
+            0 / 1000
+        </div>
+
+        <div class="bar">
+            <div class="fill" id="eventFill"></div>
+        </div>
+
+        <div class="event-grid" id="eventGrid"></div>
+
+        <div id="eventMessage"></div>
+
+        <button class="close" id="closeEvent">
+            ĐÓNG
+        </button>
+
+    </div>
+</div>
+
+<div class="overlay" id="giftOverlay">
+    <div class="panel">
+
+        <h2>MỞ QUÀ</h2>
+
+        <p>
+            RANDOM TỪ <b>1 - 90 TIỀN</b>
+            <br><br>
+            5 PHÚT MỞ MỘT LẦN
+            <br>
+            LẦN ĐẦU FREE
+        </p>
+
+        <button class="action" id="openGift">
+            MỞ QUÀ
+        </button>
+
+        <div id="giftTimer"></div>
+        <div id="giftResult"></div>
+
+        <button class="close" id="closeGift">
+            ĐÓNG
+        </button>
+
+    </div>
+</div>
+
+<div class="overlay" id="howOverlay">
+    <div class="panel">
+
+        <h2>CÁCH CHƠI</h2>
+
+        <p>
+            HỆ THỐNG CHỌN NGẪU NHIÊN
+            MỘT HÌNH NHIỆM VỤ.
+            <br><br>
+            CÓ 4 Ô HÌNH.
+            <br>
+            CẢ 4 Ô ĐỀU ĐƯỢC CHE.
+            <br>
+            ẤN VÀO MỘT Ô ĐỂ LẬT.
+            <br>
+            MỖI Ô CHỈ ĐƯỢC LẬT 1 LẦN.
+            <br><br>
+            CHỌN ĐÚNG:
+            <br>
+            <b class="green">+30 TIỀN</b>
+            <br><br>
+            CHỌN SAI:
+            <br>
+            <b class="red">THUA</b>
+            <br>
+            ĐẾM NGƯỢC 10 GIÂY.
+        </p>
+
+        <div class="version">
+            ©KMLTEAMYTB
+            <br>
+            PHIÊN BẢN:1.1.0.0(1.0.3.9)/KM
+        </div>
+
+        <button class="close" id="closeHow">
+            ĐÓNG
+        </button>
+
+    </div>
+</div>
+
+<div class="overlay" id="infoOverlay">
+    <div class="info-panel">
+
+        <h2>THÔNG TIN GAME</h2>
+
+        <div class="info-section">
+
+            <h3>PHẦN 1</h3>
+
+            <div class="info-text">
+
+                CHÀO MỪNG BẠN ĐẾN VỚI GAME LẬT HÌNH
+
+                <br><br>
+
+                GAME ĐƯỢC THÀNH LẬP LÚC
+                <b>20:55 26/8/2026</b>
+
+                <br><br>
+
+                PHÁT HÀNH BỞI
+                <b>@KMLTEAMYTB</b>
+
+                <br><br>
+
+                CODE:
+                <b>HAPPY67</b>
+                <br>
+                <b>ADMIN_BANG</b>
+                <br>
+                <b>VN_DINHBAC</b>
+                <br>
+                <b>VIETNAMVODICH</b>
+
+                <br><br>
+
+                ©KMLST ©MEME ©LATHINH
+
+            </div>
+
+        </div>
+
+        <div class="info-section">
+
+            <h3>PHẦN 2</h3>
+
+            <div class="info-image-box">
+                <img
+                src="data:image/webp;base64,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"
+                onerror="this.style.display='none'">
+            </div>
+
+            <button class="action claim-btn" id="claimInfoGift">
+                NHẬN QUÀ +60 TIỀN
+            </button>
+
+            <div id="claimInfoResult"
+                 style="margin-top:10px;font-weight:bold;">
+            </div>
+
+        </div>
+
+        <button class="close" id="closeInfo">
+            ĐÓNG
+        </button>
+
+    </div>
+</div>
+
+<div class="popup" id="rewardPopup">
+
+    <h2>CHÚC MỪNG</h2>
+
+    <img id="rewardImage" alt="">
+
+    <p id="rewardText"></p>
+
+    <div id="rewardName"></div>
+
+</div>
+
+
+<script>
+
+/* ================================
+   DANH SÁCH HÌNH
+================================ */
+
+const images = [
+
+    {
+        name:"SIS SEVEN",
+        url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSk_IkbBMOn5rnCtTu_kBueS9qYKpUTySy0KlS2XDHOvxkH0-1vzeTQMB3n3WfYivGpYFsP9sOmdRURqj0xALvILinz1-XB7ssyiDHw5mPGdhbl_5Cwyw&s&ec=121970951"
+    },
+
+    {
+        name:"MÈO_S1",
+        url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCuFpNfr2yA_EVieTcA4Am65CF_mclqKmG1Qy_TNuNoA&s"
+    },
+
+    {
+        name:"ĐÌNH BẮC",
+        url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfnrA94V-uH0QTwx8d3y9sC4FIiLt08xe-sKEgBdSyzg&s=10"
+    },
+
+    {
+        name:"MÈO_839BN",
+        url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRT7jNTV25fuYk_30t3xmYbXjwp4KztajDRVWQOBhwRZzDcVfJeT-5U29aoFp4tUwWxWCYzx5AF5tG16eGljqc50QEWKAX4lj5Rcmez&s&ec=121970951"
+    },
+
+    {
+        name:"KAITO KID",
+        url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZXax5hILWT6adudAq3zzB8HXCGmp9-FUZhF9z_iPGOg&s=10"
+    },
+
+    {
+        name:"HOÀNG HÊN",
+        url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU1IjLS1Ci0SllgL4UeavqFMTB798Xtw86p6yms9b8iw&s"
+    },
+
+    {
+        name:"XUÂN SON",
+        url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuRfz-3He-62DKU3Bq1B3rKP4zbWTwchgXGZnZL9b24g&s"
+    }
+
+];
+
+
+/* ================================
+   HÌNH CHE
+================================ */
+
+const COVER_IMAGE =
+"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQe1JoxM01bfqqBAoVx4p6Qm5AqRrxYeAFmmssJ_tRvng&s=10";
+
+
+/* ================================
+   HÌNH CODE VIETNAMVODICH
+================================ */
+
+const VIETNAMVODICH_IMAGE =
+"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzZ5lhEQmVtRqAjtGCjxK9XBmKKwsk9f6VXILP-OhI5g&s=10";
+
+
+/* ================================
+   TIỀN
+================================ */
+
+let money = Number(
+    localStorage.getItem("KML_MONEY") || 0
+);
+
+function updateMoney(){
+
+    document.getElementById("money").textContent = money;
+
+    localStorage.setItem(
+        "KML_MONEY",
+        money
+    );
+}
+
+updateMoney();
+
+
+/* ================================
+   RANDOM
+================================ */
+
+function randomItem(arr){
+
+    return arr[
+        Math.floor(Math.random() * arr.length)
+    ];
+}
+
+function shuffle(arr){
+
+    const a = [...arr];
+
+    for(let i=a.length-1;i>0;i--){
+
+        const j =
+        Math.floor(Math.random() * (i+1));
+
+        [a[i],a[j]] =
+        [a[j],a[i]];
+    }
+
+    return a;
+}
+
+
+/* ================================
+   GAME
+================================ */
+
+let currentMission = null;
+let gameLocked = false;
+let countdownTimer = null;
+
+
+/* ================================
+   TẠO GAME
+================================ */
+
+function newGame(){
+
+    if(countdownTimer){
+
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+    }
+
+    gameLocked = false;
+
+    document.getElementById(
+        "gameCountdown"
+    ).textContent = "";
+
+    const restart =
+    document.getElementById("restartBtn");
+
+    restart.style.display = "none";
+    restart.disabled = false;
+    restart.textContent = "CHƠI LẠI";
+
+    document.getElementById(
+        "gameMessage"
+    ).textContent = "";
+
+
+    currentMission = randomItem(images);
+
+
+    document.getElementById(
+        "missionTitle"
+    ).textContent =
+        "NHIỆM VỤ: " +
+        currentMission.name;
+
+
+    const missionImage =
+    document.getElementById("missionImage");
+
+    missionImage.src =
+        currentMission.url;
+
+
+    /* Nếu ảnh lỗi thì không làm đen game */
+    missionImage.onerror = function(){
+
+        this.style.background = "#222";
+        this.alt = currentMission.name;
+    };
+
+
+    /*
+       Tạo 4 hình MỘT LẦN.
+       Không random lại khi bấm.
+    */
+
+    const wrong =
+    shuffle(
+        images.filter(
+            item =>
+            item.url !== currentMission.url
+        )
+    ).slice(0,3);
+
+
+    const options =
+    shuffle([
+        currentMission,
+        ...wrong
+    ]);
+
+
+    const grid =
+    document.getElementById("gameGrid");
+
+    grid.innerHTML = "";
+
+
+    options.forEach(item => {
+
+        const box =
+        document.createElement("div");
+
+        box.className = "choice";
+
+        box.dataset.name = item.name;
+        box.dataset.correct =
+            item.url === currentMission.url
+            ? "true"
+            : "false";
+
+        box.dataset.opened = "false";
+
+
+        const img =
+        document.createElement("img");
+
+        img.className = "real-image";
+        img.src = item.url;
+        img.alt = item.name;
+        img.draggable = false;
+
+
+        img.onerror = function(){
+
+            this.style.background = "#222";
+        };
+
+
+        const cover =
+        document.createElement("img");
+
+        cover.className = "cover";
+        cover.src = COVER_IMAGE;
+        cover.alt = "HÌNH CHE";
+        cover.draggable = false;
+
+
+        cover.onerror = function(){
+
+            /*
+               Nếu hình che lỗi thì dùng nền thay thế
+               để ô không bị lỗi/đen hoàn toàn.
+            */
+
+            this.style.background = "#333";
+            this.src = "";
+        };
+
+
+        box.appendChild(img);
+        box.appendChild(cover);
+
+        box.addEventListener("click", function(){
+
+            if(gameLocked){
+                return;
+            }
+
+            if(this.dataset.opened === "true"){
+                return;
+            }
+
