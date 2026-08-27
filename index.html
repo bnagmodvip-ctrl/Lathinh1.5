@@ -36,7 +36,7 @@ button{cursor:pointer}.top-money{position:fixed;top:10px;left:10px;z-index:1000;
 <div class="overlay" id="codeOverlay"><div class="panel"><h2>NHẬP CODE</h2><input id="codeInput" placeholder="NHẬP CODE" autocomplete="off"><button class="action" id="redeem">NHẬN THƯỞNG</button><div id="codeResult"></div><button class="close" id="closeCode">ĐÓNG</button></div></div>
 <div class="overlay" id="eventOverlay"><div class="event-panel"><h2>EVENT</h2><p>CHỌN ĐÚNG HÌNH NHIỆM VỤ<br>MỖI LẦN ĐÚNG +1 TIẾN ĐỘ</p><div class="event-target"><img id="eventTarget" alt=""></div><div class="progress" id="eventProgress">0 / 1000</div><div class="bar"><div class="fill" id="eventFill"></div></div><div class="event-grid" id="eventGrid"></div><div id="eventMessage"></div><button class="close" id="closeEvent">ĐÓNG</button></div></div>
 <div class="overlay" id="giftOverlay"><div class="panel"><h2>MỞ QUÀ</h2><p>RANDOM TỪ <b>1 - 90 TIỀN</b><br><br>5 PHÚT MỞ MỘT LẦN<br>LẦN ĐẦU FREE</p><button class="action" id="openGift">MỞ QUÀ</button><div id="giftTimer"></div><div id="giftResult"></div><button class="close" id="closeGift">ĐÓNG</button></div></div>
-<div class="overlay" id="howOverlay"><div class="panel"><h2>CÁCH CHƠI</h2><p>HỆ THỐNG CHỌN NGẪU NHIÊN MỘT HÌNH NHIỆM VỤ.<br><br>CÓ 4 Ô HÌNH. CẢ 4 Ô ĐỀU ĐƯỢC CHE.<br>ẤN VÀO MỘT Ô ĐỂ LẬT.<br><br>CHỌN ĐÚNG: <b class="green">+30 TIỀN</b><br><br>CHỌN SAI: <b class="red">THUA</b><br>ĐẾM NGƯỢC 10 GIÂY.</p><div class="version">©KMLTEAMYTB<br>PHIÊN BẢN:1.1.0.0(1.0.3.9)/KM</div><button class="close" id="closeHow">ĐÓNG</button></div></div>
+<div class="overlay" id="howOverlay"><div class="panel"><h2>CÁCH CHƠI</h2><p>HỆ THỐNG CHỌN NGẪU NHIÊN MỘT HÌNH NHIỆM VỤ.<br><br>CÓ 6 Ô HÌNH. CẢ 6 Ô ĐỀU ĐƯỢC CHE.<br>ẤN VÀO MỘT Ô ĐỂ LẬT.<br><br>CHỌN ĐÚNG: <b class="green">+30 TIỀN</b><br><br>CHỌN SAI: <b class="red">THUA</b><br>ĐẾM NGƯỢC 10 GIÂY.</p><div class="version">©KMLTEAMYTB<br>PHIÊN BẢN:1.1.0.0(1.0.3.9)/KM</div><button class="close" id="closeHow">ĐÓNG</button></div></div>
 <div class="overlay" id="infoOverlay"><div class="info-panel"><h2>THÔNG TIN GAME</h2><div class="info-section"><h3>PHẦN 1</h3><div class="info-text">CHÀO MỪNG BẠN ĐẾN VỚI GAME LẬT HÌNH<br><br>GAME ĐƯỢC THÀNH LẬP LÚC <b>20:55 26/8/2026</b><br><br>PHÁT HÀNH BỞI <b>@KMLTEAMYTB</b><br><br>CODE:<br><b>HAPPY67</b><br><b>ADMIN_BANG</b><br><b>VN_DINHBAC</b><br><b>VIETNAMVODICH</b><br><br>©KMLST ©MEME ©LATHINH</div></div><div class="info-section"><h3>PHẦN 2</h3><div class="info-image-box">KML TEAM</div><button class="action" id="claimInfoGift">NHẬN QUÀ +60 TIỀN</button><div id="claimInfoResult"></div></div><button class="close" id="closeInfo">ĐÓNG</button></div></div>
 <div class="popup" id="rewardPopup"><h2>CHÚC MỪNG</h2><img id="rewardImage" alt=""><p id="rewardText"></p><div id="rewardName"></div></div>
 
@@ -48,7 +48,9 @@ const images=[
 {name:"MÈO_839BN",url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRT7jNTV25fuYk_30t3xmYbXjwp4KztajDRVWQOBhwRZzDcVfJeT-5U29aoFp4tUwWxWCYzx5AF5tG16eGljqc50QEWKAX4lj5Rcmez&s&ec=121970951"},
 {name:"KAITO KID",url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZXax5hILWT6adudAq3zzB8HXCGmp9-FUZhF9z_iPGOg&s=10"},
 {name:"HOÀNG HÊN",url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU1IjLS1Ci0SllgL4UeavqFMTB798Xtw86p6yms9b8iw&s"},
-{name:"XUÂN SON",url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuRfz-3He-62DKU3Bq1B3rKP4zbWTwchgXGZnZL9b24g&s"}];
+{name:"XUÂN SON",url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuRfz-3He-62DKU3Bq1B3rKP4zbWTwchgXGZnZL9b24g&s"},
+{name:"ẾCH",url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBRwZuVFRvkD5YA01JNXLFgtAkKRxv6JwddzQ17ASCrpuwk9Tv7yVwY5GqEkVoYiwKhrAPZywbSL8S4N_3tEwfoyrNwdjVm9YCLw5S&s&ec=121970951"},
+{name:"DRAGON TL",url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdXpha5K4xlKYLPSl3Fq41aPkOdWBqNnoXpNZ306p9KMkmLm9Na5IVi7GK8bpbd6M2UqeZJYX_Zq4BQVhG84mKwqMHv248o1Lv_QZ2&s&ec=121970951"}];
 const COVER_IMAGE="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQe1JoxM01bfqqBAoVx4p6Qm5AqRrxYeAFmmssJ_tRvng&s=10";
 const VIETNAMVODICH_IMAGE="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzZ5lhEQmVtRqAjtGCjxK9XBmKKwsk9f6VXILP-OhI5g&s=10";
 let money=Number(localStorage.getItem("KML_MONEY")||0), currentMission, gameLocked=false, countdownTimer=null;
@@ -60,7 +62,7 @@ function newGame(){
  gameLocked=false;document.getElementById("gameCountdown").textContent="";document.getElementById("gameMessage").textContent="";
  let r=document.getElementById("restartBtn");r.style.display="none";r.disabled=false;
  currentMission=randomItem(images);document.getElementById("missionTitle").textContent="NHIỆM VỤ: "+currentMission.name;document.getElementById("missionImage").src=currentMission.url;
- const opts=shuffle([currentMission,...shuffle(images.filter(x=>x.url!==currentMission.url)).slice(0,3)]),g=document.getElementById("gameGrid");g.innerHTML="";
+ const opts=shuffle([currentMission,...shuffle(images.filter(x=>x.url!==currentMission.url)).slice(0,5)]),g=document.getElementById("gameGrid");g.innerHTML="";
  opts.forEach(item=>{let b=document.createElement("div");b.className="choice";let img=document.createElement("img");img.className="real-image";img.src=item.url;let c=document.createElement("img");c.className="cover";c.src=COVER_IMAGE;c.onerror=()=>{c.style.background="#333";c.removeAttribute("src")};b.append(img,c);b.onclick=()=>choose(b,item);g.appendChild(b)})
 }
 function choose(box,item){
