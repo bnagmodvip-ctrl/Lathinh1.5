@@ -7,1433 +7,3413 @@
 
 <style>
 *{
-box-sizing:border-box;
-margin:0;
-padding:0;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html,body{
+  min-height:100%;
 }
 
 body{
-min-height:100vh;
-background:#081018;
-color:white;
-font-family:Arial,sans-serif;
+  min-height:100vh;
+  background:#081018;
+  color:#fff;
+  font-family:Arial,sans-serif;
+  overflow-x:hidden;
 }
 
-#updateScreen{
-position:fixed;
-inset:0;
-z-index:999999;
-background:rgba(0,0,0,.96);
-display:flex;
-justify-content:center;
-align-items:center;
-padding:18px;
+button{
+  cursor:pointer;
 }
 
-.update-box{
-width:100%;
-max-width:420px;
-background:#111923;
-border:3px solid #ffd000;
-border-radius:22px;
-padding:25px 20px;
-text-align:center;
-}
 
-.update-box h2{
-color:#ffd000;
-font-size:25px;
-margin-bottom:20px;
-}
-
-.update-text{
-font-size:17px;
-line-height:1.7;
-font-weight:bold;
-}
-
-.update-event{
-color:#00ff66;
-margin-top:15px;
-line-height:1.6;
-}
-
-.update-countdown{
-margin-top:18px;
-font-size:38px;
-color:#ff3333;
-font-weight:bold;
-}
-
-.update-footer{
-margin-top:22px;
-color:#aaa;
-font-size:13px;
-line-height:1.8;
-}
-
-#updateButton{
-position:fixed;
-left:50%;
-bottom:25px;
-transform:translateX(-50%);
-display:none;
-padding:13px 45px;
-background:#00a844;
-color:white;
-border:2px solid #00ff66;
-border-radius:14px;
-font-size:20px;
-font-weight:bold;
-z-index:5000;
-}
-
-#loadingOverlay{
-position:fixed;
-inset:0;
-display:none;
-justify-content:center;
-align-items:center;
-background:rgba(0,0,0,.92);
-z-index:999998;
-padding:18px;
-}
-
-.loading-box{
-width:100%;
-max-width:420px;
-background:#111923;
-border:3px solid #00ff66;
-border-radius:20px;
-padding:28px 20px;
-text-align:center;
-}
-
-.loading-box h2{
-color:#00ff66;
-font-size:22px;
-margin-bottom:15px;
-}
-
-.loading-box p{
-font-weight:bold;
-margin-bottom:20px;
-}
-
-.loading-bar{
-width:100%;
-height:25px;
-background:#222;
-border:2px solid white;
-border-radius:12px;
-overflow:hidden;
-}
-
-#loadingProgress{
-width:0%;
-height:100%;
-background:#00ff66;
-}
-
-#loadingPercent{
-margin-top:12px;
-color:#ffd000;
-font-size:22px;
-font-weight:bold;
-}
+/* =========================
+   TIỀN
+========================= */
 
 .top-money{
-position:fixed;
-top:10px;
-left:10px;
-z-index:1000;
-background:#111;
-border:2px solid #00ff66;
-border-radius:12px;
-padding:8px 14px;
-text-align:center;
+  position:fixed;
+  top:10px;
+  left:10px;
+  z-index:1000;
+
+  background:#111;
+  border:2px solid #00ff66;
+  border-radius:12px;
+
+  padding:8px 14px;
+  text-align:center;
 }
 
 .money{
-color:#00ff66;
-font-size:21px;
-font-weight:bold;
+  color:#00ff66;
+  font-size:21px;
+  font-weight:bold;
 }
 
+
+/* =========================
+   HỒI SINH
+========================= */
+
+#respawnBtn{
+  position:fixed;
+  top:78px;
+  left:10px;
+  z-index:1500;
+
+  padding:9px 13px;
+
+  border-radius:12px;
+  border:2px solid #ff4444;
+
+  background:#181818;
+  color:#fff;
+
+  font-weight:bold;
+}
+
+
+/* =========================
+   NÚT TRÒN
+========================= */
+
+.circle{
+  position:fixed;
+  right:12px;
+
+  width:58px;
+  height:58px;
+
+  border-radius:50%;
+  overflow:hidden;
+
+  border:3px solid #fff;
+  background:#000;
+
+  z-index:2000;
+}
+
+.circle img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+#codeBtn{
+  top:12px;
+  border-color:#ffd000;
+}
+
+#eventBtn{
+  top:80px;
+  border-color:#ff3b3b;
+}
+
+#giftBtn{
+  top:148px;
+  border-color:#ffd000;
+}
+
+#howBtn{
+  top:216px;
+  border-color:#00d9ff;
+}
+
+#infoBtn{
+  top:284px;
+  border-color:#ff7b00;
+}
+
+#boxBtn{
+  top:352px;
+  border-color:#a855f7;
+}
+
+
+/* =========================
+   GAME
+========================= */
+
 #game{
-width:94%;
-max-width:430px;
-margin:100px auto 30px;
-text-align:center;
+  width:94%;
+  max-width:430px;
+
+  margin:100px auto 30px;
+
+  text-align:center;
 }
 
 .mission-title{
-background:#151515;
-border:2px solid white;
-border-radius:13px;
-padding:12px;
-font-weight:bold;
+  background:#151515;
+
+  border:2px solid #fff;
+  border-radius:13px;
+
+  padding:12px;
+
+  font-weight:bold;
 }
 
 .mission-image{
-width:120px;
-height:120px;
-margin:12px auto;
-border-radius:15px;
-overflow:hidden;
-border:3px solid white;
-background:#000;
+  width:120px;
+  height:120px;
+
+  margin:12px auto;
+
+  border-radius:15px;
+  overflow:hidden;
+
+  border:3px solid #fff;
+  background:#000;
 }
 
 .mission-image img{
-width:100%;
-height:100%;
-object-fit:cover;
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+  display:block;
 }
 
 .grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:12px;
 }
 
 .choice{
-position:relative;
-width:100%;
-aspect-ratio:1;
-background:#000;
-border:3px solid white;
-border-radius:15px;
-overflow:hidden;
+  position:relative;
+
+  width:100%;
+  aspect-ratio:1;
+
+  padding:0;
+
+  background:#000;
+
+  border:3px solid #fff;
+  border-radius:15px;
+
+  overflow:hidden;
+  user-select:none;
 }
 
-.real-image,
-.cover{
-width:100%;
-height:100%;
-object-fit:cover;
-display:block;
+.choice img{
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+  display:block;
 }
 
 .cover{
-position:absolute;
-inset:0;
-z-index:5;
+  position:absolute;
+  inset:0;
+
+  z-index:5;
+
+  display:flex;
+
+  justify-content:center;
+  align-items:center;
+
+  background:#202832;
+
+  font-size:40px;
+  font-weight:bold;
 }
 
 .choice.open .cover{
-display:none;
+  display:none;
 }
 
 .choice.correct{
-border-color:#00ff66;
-box-shadow:0 0 18px #00ff66;
+  border-color:#00ff66;
+  box-shadow:0 0 18px #00ff66;
 }
 
 .choice.wrong{
-border-color:red;
-box-shadow:0 0 18px red;
+  border-color:red;
+  box-shadow:0 0 18px red;
 }
 
 .message{
-min-height:30px;
-margin-top:10px;
-font-weight:bold;
+  min-height:30px;
+
+  margin-top:10px;
+
+  font-weight:bold;
 }
 
 .green{
-color:#00ff66;
+  color:#00ff66;
 }
 
 .red{
-color:red;
+  color:red;
 }
 
 .countdown{
-min-height:30px;
-margin-top:8px;
-color:#ffd000;
-font-size:21px;
-font-weight:bold;
+  min-height:30px;
+
+  margin-top:8px;
+
+  color:#ffd000;
+
+  font-size:21px;
+
+  font-weight:bold;
 }
 
 .action{
-width:100%;
-margin-top:10px;
-padding:12px;
-border:0;
-border-radius:12px;
-background:#00a844;
-color:white;
-font-weight:bold;
+  width:100%;
+
+  margin-top:10px;
+
+  padding:12px;
+
+  border:0;
+  border-radius:12px;
+
+  background:#00a844;
+
+  color:#fff;
+
+  font-weight:bold;
 }
 
 #restartBtn{
-display:none;
-background:#1565c0;
-border:2px solid #42a5f5;
+  display:none;
+
+  background:#1565c0;
+  border:2px solid #42a5f5;
 }
 
-#collectionBtn{
-width:100%;
-margin-top:15px;
-padding:13px;
-border-radius:14px;
-border:2px solid #a855f7;
-background:#17101f;
-color:#c084fc;
-font-weight:bold;
+
+/* =========================
+   X2
+========================= */
+
+#x2EventBtn{
+  position:relative;
+
+  width:74px;
+  height:74px;
+
+  margin:18px auto 0;
+
+  border:4px solid #ff3b3b;
+
+  border-radius:50%;
+
+  overflow:hidden;
+
+  background:#000;
+
+  z-index:20;
 }
 
-#eventCircle{
-width:62px;
-height:62px;
-margin:15px auto;
-border-radius:50%;
-overflow:hidden;
-border:3px solid #00ff66;
-background:#000;
-cursor:pointer;
+#x2EventBtn img{
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
 }
 
-#eventCircle img{
-width:100%;
-height:100%;
-object-fit:cover;
-}
+
+/* =========================
+   OVERLAY
+========================= */
 
 .overlay{
-position:fixed;
-inset:0;
-display:none;
-justify-content:center;
-align-items:center;
-background:rgba(0,0,0,.88);
-z-index:10000;
-padding:15px;
+  position:fixed;
+  inset:0;
+
+  display:none;
+
+  justify-content:center;
+  align-items:center;
+
+  background:rgba(0,0,0,.88);
+
+  z-index:10000;
+
+  padding:15px;
+}
+
+.panel,
+.event-panel,
+.info-panel{
+  width:100%;
+  max-width:420px;
+
+  max-height:94vh;
+
+  overflow:auto;
+
+  background:#141c25;
+
+  border:3px solid #ffd000;
+
+  border-radius:20px;
+
+  padding:20px;
+
+  text-align:center;
 }
 
 .event-panel{
-width:100%;
-max-width:420px;
-max-height:94vh;
-overflow:auto;
-background:#141c25;
-border:3px solid #00ff66;
-border-radius:20px;
-padding:20px;
-text-align:center;
+  border-color:#ff3b3b;
+}
+
+.info-panel{
+  background:#111923;
+  border-color:#ff7b00;
+}
+
+.panel h2,
+.event-panel h2,
+.info-panel h2{
+  margin-bottom:15px;
+}
+
+.panel h2{
+  color:#ffd000;
 }
 
 .event-panel h2{
-color:#00ff66;
-margin-bottom:12px;
+  color:#ff3b3b;
 }
 
-.event-panel img{
-width:120px;
-height:120px;
-object-fit:cover;
-border-radius:15px;
-border:3px solid white;
-margin:12px auto;
-}
-
-.event-x2{
-color:#ffd000;
-font-size:24px;
-font-weight:bold;
-}
-
-.event-play{
-width:100%;
-padding:13px;
-margin-top:15px;
-background:#00a844;
-color:white;
-border:0;
-border-radius:12px;
-font-weight:bold;
+.info-panel h2{
+  color:#ff9d32;
 }
 
 .close{
-width:100%;
-padding:12px;
-margin-top:12px;
-background:#333;
-color:white;
-border:0;
-border-radius:12px;
-font-weight:bold;
+  width:100%;
+
+  padding:12px;
+
+  margin-top:12px;
+
+  background:#333;
+
+  color:#fff;
+
+  border:0;
+
+  border-radius:12px;
+
+  font-weight:bold;
 }
 
-#playRewardOverlay{
-position:fixed;
-inset:0;
-display:none;
-justify-content:center;
-align-items:center;
-background:rgba(0,0,0,.82);
-z-index:20000;
-padding:15px;
+input{
+  width:100%;
+
+  padding:13px;
+
+  background:#000;
+
+  color:#fff;
+
+  border:2px solid #555;
+
+  border-radius:12px;
+
+  text-align:center;
+
+  font-size:16px;
 }
 
-.play-reward-box{
-width:100%;
-max-width:400px;
-background:#151515;
-border:3px solid #ffd000;
-border-radius:20px;
-padding:25px 18px;
-text-align:center;
+
+/* =========================
+   HÌNH HIỆN KHI ẤN MENU
+========================= */
+
+#clickImagePopup{
+  position:fixed;
+  inset:0;
+
+  display:none;
+
+  justify-content:center;
+  align-items:center;
+
+  background:rgba(0,0,0,.88);
+
+  z-index:1000000;
+
+  padding:20px;
 }
 
-.play-reward-box h2{
-color:#ffd000;
-font-size:22px;
-line-height:1.5;
+.click-image-box{
+  width:100%;
+  max-width:350px;
+
+  background:#111;
+
+  border:3px solid #00ff66;
+
+  border-radius:20px;
+
+  padding:18px;
+
+  text-align:center;
 }
 
-.play-reward-box p{
-margin-top:15px;
-color:#00ff66;
-font-size:22px;
-font-weight:bold;
+.click-image-box h2{
+  color:#00ff66;
+  margin-bottom:15px;
 }
 
-.reward-close{
-width:100%;
-margin-top:20px;
-padding:12px;
-background:#1565c0;
-border:0;
-border-radius:12px;
-color:white;
-font-weight:bold;
+.click-image-box img{
+  width:100%;
+  max-height:350px;
+
+  object-fit:contain;
+
+  border-radius:15px;
+  border:2px solid #fff;
+
+  background:#000;
 }
+
+.click-close{
+  width:100%;
+
+  margin-top:15px;
+
+  padding:13px;
+
+  border:0;
+  border-radius:12px;
+
+  background:#00a844;
+
+  color:#fff;
+
+  font-weight:bold;
+}
+
+
+/* =========================
+   BOMNER THÔNG BÁO
+========================= */
+
+#hackerAlert{
+  position:fixed;
+  inset:0;
+
+  display:flex;
+
+  justify-content:center;
+  align-items:center;
+
+  background:rgba(0,0,0,.93);
+
+  z-index:99999999;
+
+  padding:18px;
+}
+
+.hacker-box{
+  width:100%;
+  max-width:410px;
+
+  padding:25px 20px;
+
+  text-align:center;
+
+  background:#100000;
+
+  border:4px solid red;
+
+  border-radius:20px;
+
+  box-shadow:
+    0 0 25px red,
+    0 0 60px red;
+}
+
+.hacker-icon{
+  font-size:50px;
+  margin-bottom:10px;
+}
+
+.hacker-box h2{
+  color:red;
+
+  font-size:25px;
+
+  margin-bottom:15px;
+}
+
+.hacker-text{
+  font-size:17px;
+
+  font-weight:bold;
+
+  line-height:1.5;
+}
+
+.hacker-name{
+  margin-top:15px;
+
+  color:red;
+
+  font-size:18px;
+
+  font-weight:bold;
+}
+
+.hacker-box button{
+  width:100%;
+
+  margin-top:20px;
+
+  padding:13px;
+
+  border:2px solid red;
+
+  border-radius:12px;
+
+  background:#250000;
+
+  color:#fff;
+
+  font-weight:bold;
+}
+
+
+/* =========================
+   BOMNER CHẠY
+========================= */
+
+#bomnerRun{
+  position:fixed;
+
+  left:0;
+  top:0;
+
+  width:165px;
+
+  text-align:center;
+
+  z-index:9999999;
+
+  pointer-events:none;
+
+  animation:bomnerMove 12s linear infinite;
+}
+
+#bomnerRun img{
+  width:60px;
+  height:60px;
+
+  object-fit:cover;
+
+  border:3px solid red;
+
+  border-radius:12px;
+
+  display:block;
+
+  margin:auto;
+}
+
+.bomnerTitle{
+  margin-top:3px;
+
+  color:red;
+
+  font-size:20px;
+
+  font-weight:900;
+
+  white-space:nowrap;
+}
+
+.chuotText{
+  margin-top:2px;
+
+  color:#fff;
+
+  font-size:11px;
+
+  font-weight:bold;
+
+  white-space:nowrap;
+}
+
+@keyframes bomnerMove{
+
+  0%{
+    transform:translate(0,0);
+  }
+
+  25%{
+    transform:translate(
+      calc(100vw - 165px),
+      0
+    );
+  }
+
+  50%{
+    transform:translate(
+      calc(100vw - 165px),
+      calc(100vh - 125px)
+    );
+  }
+
+  75%{
+    transform:translate(
+      0,
+      calc(100vh - 125px)
+    );
+  }
+
+  100%{
+    transform:translate(0,0);
+  }
+
+}
+
+
+/* =========================
+   BOMNER KHẮP WEBSITE
+========================= */
+
+#bomnerCopies{
+  position:fixed;
+
+  inset:0;
+
+  pointer-events:none;
+
+  z-index:9999997;
+}
+
+.bomner-copy{
+  position:absolute;
+
+  width:90px;
+
+  text-align:center;
+
+  animation:bomnerBlink .8s infinite alternate;
+}
+
+.bomner-copy img{
+  width:55px;
+  height:55px;
+
+  object-fit:cover;
+
+  border:2px solid red;
+
+  border-radius:10px;
+
+  display:block;
+
+  margin:auto;
+}
+
+.bomner-copy span{
+  display:block;
+
+  color:red;
+
+  font-size:11px;
+
+  font-weight:900;
+
+  white-space:nowrap;
+}
+
+@keyframes bomnerBlink{
+
+  from{
+    opacity:.25;
+    transform:scale(.9);
+  }
+
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+
+}
+
+
+/* =========================
+   MÀN HÌNH TẤN CÔNG
+========================= */
+
+#attackOverlay{
+  position:fixed;
+  inset:0;
+
+  display:none;
+
+  justify-content:center;
+  align-items:center;
+
+  background:#000;
+
+  z-index:999999999;
+
+  padding:20px;
+
+  animation:attackFlash .15s infinite alternate;
+}
+
+.attackBox{
+  width:100%;
+  max-width:430px;
+
+  padding:25px 18px;
+
+  text-align:center;
+
+  background:#120000;
+
+  border:5px solid red;
+
+  border-radius:22px;
+
+  box-shadow:
+    0 0 30px red,
+    0 0 80px red;
+}
+
+.attackBox img{
+  width:190px;
+  height:190px;
+
+  object-fit:cover;
+
+  border:4px solid red;
+
+  border-radius:20px;
+
+  display:block;
+
+  margin:auto;
+}
+
+.attackBox h1{
+  margin-top:20px;
+
+  color:red;
+
+  font-size:32px;
+
+  line-height:1.1;
+
+  font-weight:900;
+
+  animation:textFlash .15s infinite alternate;
+}
+
+.attackBox p{
+  margin-top:12px;
+
+  color:#fff;
+
+  font-size:20px;
+
+  font-weight:bold;
+}
+
+.attackSmall{
+  margin-top:8px;
+
+  color:red !important;
+
+  font-size:14px !important;
+}
+
+@keyframes attackFlash{
+
+  from{
+    filter:brightness(.8);
+  }
+
+  to{
+    filter:brightness(1.5);
+  }
+
+}
+
+@keyframes textFlash{
+
+  from{
+    opacity:.3;
+    transform:scale(.98);
+  }
+
+  to{
+    opacity:1;
+    transform:scale(1.02);
+  }
+
+}
+
+
+/* =========================
+   LAG GIẢ NHẸ
+========================= */
+
+#fpsLagEffect{
+  position:fixed;
+  inset:0;
+
+  display:none;
+
+  pointer-events:none;
+
+  z-index:9999998;
+
+  background:rgba(255,0,0,.04);
+}
+
+body.fps-lag #fpsLagEffect{
+  display:block;
+
+  animation:
+    fakeLagFlash
+    .12s
+    steps(2,end)
+    infinite;
+}
+
+@keyframes fakeLagFlash{
+
+  0%{
+    opacity:0;
+  }
+
+  50%{
+    opacity:.7;
+  }
+
+  100%{
+    opacity:0;
+  }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:360px){
+
+  .circle{
+    width:50px;
+    height:50px;
+
+    right:8px;
+  }
+
+  #eventBtn{
+    top:70px;
+  }
+
+  #giftBtn{
+    top:128px;
+  }
+
+  #howBtn{
+    top:186px;
+  }
+
+  #infoBtn{
+    top:244px;
+  }
+
+  #boxBtn{
+    top:302px;
+  }
+
+  #bomnerRun{
+    width:140px;
+  }
+
+  #bomnerRun img{
+    width:50px;
+    height:50px;
+  }
+
+  .bomnerTitle{
+    font-size:17px;
+  }
+
+  .attackBox h1{
+    font-size:25px;
+  }
+
+}
+
+
+/* =========================
+   GIẢM CHUYỂN ĐỘNG
+========================= */
+
+@media(prefers-reduced-motion:reduce){
+
+  #bomnerRun{
+    animation:none;
+
+    left:50%;
+    top:10px;
+
+    transform:translateX(-50%);
+  }
+
+  .bomner-copy{
+    animation:none;
+  }
+
+  #fpsLagEffect{
+    display:none !important;
+  }
+
+}
+
 </style>
 </head>
 
+
 <body>
 
-<div id="updateScreen">
 
-<div class="update-box">
+<!-- =========================
+     HIỆU ỨNG LAG
+========================= -->
 
-<h2>THÔNG BÁO UPDATE</h2>
+<div id="fpsLagEffect"></div>
 
-<div class="update-text">
-HIỆN TẠI GAME ĐANG UPDATE
-<br><br>
 
-PHIÊN BẢN:
-<b>1.1.1(1.01.13.39)</b>
+<!-- =========================
+     THÔNG BÁO BAN ĐẦU
+========================= -->
 
-<br><br>
+<div id="hackerAlert">
 
-VUI LÒNG ĐỢI UPDATE
-</div>
+  <div class="hacker-box">
 
-<div class="update-event">
-SỰ KIỆN MỚI X2 TIỀN
-<br>
-VÀ HÌNH MỚI
-<br><br>
-VUI LÒNG ĐỢI
-</div>
+    <div class="hacker-icon">
+      ⚠️
+    </div>
 
-<div
-class="update-countdown"
-id="updateCountdown">
-20
-</div>
+    <h2>
+      WEBSITE ĐÃ BỊ TẤN CÔNG
+    </h2>
 
-<div class="update-footer">
-©KML ©LATHINH1.5
-<br>
-©TÁC GIẢ: KML
-<br>
-LH:0783398951
-<br>
-ADMIN
-</div>
+    <p class="hacker-text">
+      WEBSITE ĐÃ BỊ TẤN CÔNG BỞI HACKER
+    </p>
+
+    <p class="hacker-name">
+      BOMNER ©BOMNER HACKER VIP
+    </p>
+
+    <button onclick="closeHackerAlert()">
+      TIẾP TỤC
+    </button>
+
+  </div>
 
 </div>
-</div>
 
-<button id="updateButton">
-UPDATE
-</button>
 
-<div id="loadingOverlay">
+<!-- =========================
+     BOMNER CHẠY KHẮP MÀN HÌNH
+========================= -->
 
-<div class="loading-box">
+<div id="bomnerRun">
 
-<h2>
-ĐANG CẬP NHẬT DỮ LIỆU
-</h2>
+  <img
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtAbHTsu8FWDGcLQs94N89kd0J9zPLeLjNj-vUSxCoQr1_eObOzhO6QUc&s"
+    alt="BOMNER"
+  >
 
-<p>
-VUI LÒNG ĐỢI
-</p>
+  <div class="bomnerTitle">
+    HACKER BOMNER
+  </div>
 
-<div class="loading-bar">
-<div id="loadingProgress"></div>
-</div>
-
-<div id="loadingPercent">
-0%
-</div>
+  <div class="chuotText">
+    CHUỘT MỞ WEBSITE IB
+  </div>
 
 </div>
-</div>
+
+
+<!-- =========================
+     BOMNER COPY
+========================= -->
+
+<div id="bomnerCopies"></div>
+
+
+<!-- =========================
+     TIỀN
+========================= -->
 
 <div class="top-money">
 
-TIỀN
+  💰 TIỀN
 
-<div
-class="money"
-id="money">
-0
-</div>
-
-</div>
-
-<div id="game">
-
-<div
-class="mission-title"
-id="missionTitle">
-NHIỆM VỤ
-</div>
-
-<div class="mission-image">
-
-<img
-id="missionImage"
-alt="">
+  <div
+    class="money"
+    id="money">
+    0
+  </div>
 
 </div>
 
-<div
-class="grid"
-id="gameGrid">
-</div>
 
-<div
-class="message"
-id="gameMessage">
-</div>
+<!-- =========================
+     HỒI SINH
+========================= -->
 
-<div
-class="countdown"
-id="gameCountdown">
-</div>
+<button id="respawnBtn">
+  ❤️ HỒI SINH
+</button>
+
+
+<!-- =========================
+     MENU
+========================= -->
 
 <button
-id="restartBtn"
-class="action">
-CHƠI LẠI
+  class="circle"
+  id="codeBtn">
+
+  <img
+    src="https://via.placeholder.com/100/ffd000/000000?text=CODE"
+    alt="CODE">
+
 </button>
 
-<button id="collectionBtn">
-📚 TẤT CẢ HÌNH NHIỆM VỤ
+
+<button
+  class="circle"
+  id="eventBtn">
+
+  <img
+    src="https://via.placeholder.com/100/ff3333/ffffff?text=X2"
+    alt="X2">
+
 </button>
 
-<div id="eventCircle">
 
-<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMfHFDZfYpneelZKjyIGv9LYamhfwBBYOG4mSj0FDJ9w&s=10">
+<button
+  class="circle"
+  id="giftBtn">
 
-</div>
+  <img
+    src="https://via.placeholder.com/100/ffd000/000000?text=GIFT"
+    alt="GIFT">
 
-</div>
+</button>
+
+
+<button
+  class="circle"
+  id="howBtn">
+
+  <img
+    src="https://via.placeholder.com/100/00d9ff/000000?text=?"
+    alt="HOW">
+
+</button>
+
+
+<button
+  class="circle"
+  id="infoBtn">
+
+  <img
+    src="https://via.placeholder.com/100/ff7b00/ffffff?text=INFO"
+    alt="INFO">
+
+</button>
+
+
+<button
+  class="circle"
+  id="boxBtn">
+
+  <img
+    src="https://via.placeholder.com/100/a855f7/ffffff?text=BOX"
+    alt="BOX">
+
+</button>
+
+
+<!-- =========================
+     GAME
+========================= -->
+
+<main id="game">
+
+  <div class="mission-title">
+    🎯 NHIỆM VỤ: TÌM ĐÚNG HÌNH
+  </div>
+
+
+  <div class="mission-image">
+
+    <img
+      id="missionImage"
+      alt="Mục tiêu"
+    >
+
+  </div>
+
+
+  <div
+    class="grid"
+    id="grid">
+  </div>
+
+
+  <div
+    class="message"
+    id="message">
+
+    Hãy tìm đúng hình!
+
+  </div>
+
+
+  <div
+    class="countdown"
+    id="countdown">
+  </div>
+
+
+  <button
+    class="action"
+    id="restartBtn">
+
+    🔄 CHƠI LẠI
+
+  </button>
+
+
+  <button
+    id="x2EventBtn">
+
+    <img
+      src="https://via.placeholder.com/100/ff3333/ffffff?text=X2"
+      alt="X2">
+
+  </button>
+
+</main>
+
+
+<!-- =========================
+     CODE PANEL
+========================= -->
 
 <div
-class="overlay"
-id="eventOverlay">
+  class="overlay"
+  id="codePanel">
 
-<div class="event-panel">
+  <div class="panel">
 
-<h2>
-EVENT X2 TIỀN
-</h2>
+    <h2>
+      🔑 NHẬP CODE
+    </h2>
 
-<div class="event-x2">
-X2 TIỀN
+    <input
+      id="codeInput"
+      placeholder="Nhập code...">
+
+    <button
+      class="action"
+      id="codeConfirm">
+
+      XÁC NHẬN
+
+    </button>
+
+    <div
+      class="message"
+      id="codeMessage">
+    </div>
+
+    <button
+      class="close"
+      data-close="codePanel">
+
+      ĐÓNG
+
+    </button>
+
+  </div>
+
 </div>
 
-<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMfHFDZfYpneelZKjyIGv9LYamhfwBBYOG4mSj0FDJ9w&s=10">
 
-<p>
-EVENT X2 TIỀN
-<br><br>
-THAM GIA EVENT ĐỂ NHẬN X2 TIỀN
-<br>
-SAI TRONG EVENT SẼ RESET NGAY
-</p>
-
-<button
-class="event-play"
-id="playEvent">
-🎪 CHƠI EVENT
-</button>
-
-<button
-class="close"
-id="closeEvent">
-ĐÓNG
-</button>
-
-</div>
-</div>
+<!-- =========================
+     EVENT PANEL
+========================= -->
 
 <div
-id="playRewardOverlay">
+  class="overlay"
+  id="eventPanel">
 
-<div class="play-reward-box">
+  <div class="event-panel">
 
-<h2>
-🎉 CHÚC MỪNG!
-<br>
-BẠN NHẬN ĐƯỢC PHẦN THƯỞNG
-<br>
-THỜI GIAN CHƠI !
-</h2>
+    <h2>
+      🔥 EVENT X2 TIỀN
+    </h2>
 
-<p id="playRewardMoney">
-+10 TIỀN
-</p>
+    <img
+      src="https://via.placeholder.com/150/ff3333/ffffff?text=X2"
+      alt="X2"
+      style="
+        width:100px;
+        height:100px;
+        border-radius:15px;
+      ">
 
-<button
-class="reward-close"
-id="closeReward">
-NHẬN
-</button>
+    <p style="margin-top:12px">
+      Event X2 tiền đang hoạt động!
+    </p>
+
+    <button
+      class="action"
+      id="activateX2">
+
+      KÍCH HOẠT X2
+
+    </button>
+
+    <button
+      class="close"
+      data-close="eventPanel">
+
+      ĐÓNG
+
+    </button>
+
+  </div>
 
 </div>
+
+
+<!-- =========================
+     GIFT
+========================= -->
+
+<div
+  class="overlay"
+  id="giftPanel">
+
+  <div class="panel">
+
+    <h2>
+      🎁 QUÀ TẶNG
+    </h2>
+
+    <p>
+      Nhận phần thưởng miễn phí.
+    </p>
+
+    <button
+      class="action"
+      id="claimGift">
+
+      NHẬN QUÀ
+
+    </button>
+
+    <div
+      class="message"
+      id="giftMessage">
+    </div>
+
+    <button
+      class="close"
+      data-close="giftPanel">
+
+      ĐÓNG
+
+    </button>
+
+  </div>
+
 </div>
+
+
+<!-- =========================
+     HOW
+========================= -->
+
+<div
+  class="overlay"
+  id="howPanel">
+
+  <div class="panel">
+
+    <h2>
+      ❓ CÁCH CHƠI
+    </h2>
+
+    <p style="line-height:1.7">
+
+      1️⃣ Xem hình mục tiêu.<br>
+      2️⃣ Lật các ô bên dưới.<br>
+      3️⃣ Tìm đúng hình mục tiêu.<br>
+      4️⃣ Đúng → nhận tiền.<br>
+      5️⃣ Sai → thua lượt.
+
+    </p>
+
+    <button
+      class="close"
+      data-close="howPanel">
+
+      ĐÓNG
+
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     INFO
+========================= -->
+
+<div
+  class="overlay"
+  id="infoPanel">
+
+  <div class="info-panel">
+
+    <h2>
+      ℹ️ THÔNG TIN
+    </h2>
+
+    <p style="line-height:1.7">
+
+      <b>KML TEAM</b><br>
+      GAME LẬT HÌNH<br><br>
+      Phiên bản: 1.0
+
+    </p>
+
+    <button
+      class="close"
+      data-close="infoPanel">
+
+      ĐÓNG
+
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     BOX
+========================= -->
+
+<div
+  class="overlay"
+  id="boxPanel">
+
+  <div class="panel">
+
+    <h2>
+      📦 HỘP PHẦN THƯỞNG
+    </h2>
+
+    <p>
+      Mở hộp để nhận tiền ngẫu nhiên.
+    </p>
+
+    <button
+      class="action"
+      id="openBox">
+
+      MỞ HỘP
+
+    </button>
+
+    <div
+      class="message"
+      id="boxMessage">
+    </div>
+
+    <button
+      class="close"
+      data-close="boxPanel">
+
+      ĐÓNG
+
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     POPUP HÌNH
+========================= -->
+
+<div id="clickImagePopup">
+
+  <div class="click-image-box">
+
+    <h2>
+      🖼️ BOMNER
+    </h2>
+
+    <img
+      id="clickImage"
+      src=""
+      alt="BOMNER">
+
+    <button
+      class="click-close"
+      onclick="closeClickImage()">
+
+      ĐÓNG
+
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     MÀN HÌNH BOMNER ĐÃ TẤN CÔNG
+========================= -->
+
+<div id="attackOverlay">
+
+  <div class="attackBox">
+
+    <img
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtAbHTsu8FWDGcLQs94N89kd0J9zPLeLjNj-vUSxCoQr1_eObOzhO6QUc&s"
+      alt="BOMNER">
+
+    <h1>
+      BOMNER ĐÃ TẤN CÔNG
+    </h1>
+
+    <p>
+      HACKER BOMNER VIP
+    </p>
+
+    <p class="attackSmall">
+      WEBSITE ĐANG BỊ BOMNER CHIẾM QUYỀN
+    </p>
+
+  </div>
+
+</div>
+
 
 <script>
 
 /* =========================
-TIỀN
+   CẤU HÌNH
 ========================= */
 
-let money=Number(
-localStorage.getItem("KML_MONEY")||0
-);
+const BOMNER_IMAGE =
+"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtAbHTsu8FWDGcLQs94N89kd0J9zPLeLjNj-vUSxCoQr1_eObOzhO6QUc&s";
+
+
+const gameImages = [
+
+  "https://via.placeholder.com/300/ff4444/ffffff?text=1",
+
+  "https://via.placeholder.com/300/00aa55/ffffff?text=2",
+
+  "https://via.placeholder.com/300/2255cc/ffffff?text=3",
+
+  "https://via.placeholder.com/300/aa55ff/ffffff?text=4",
+
+  "https://via.placeholder.com/300/ff9900/ffffff?text=5",
+
+  "https://via.placeholder.com/300/00cccc/ffffff?text=6"
+
+];
+
+
+let targetIndex=0;
+
+let gameOver=false;
+
+let money=0;
+
+let x2Active=false;
+
+
+/* =========================
+   TIỀN
+========================= */
 
 function updateMoney(){
 
-document.getElementById("money").textContent=money;
+  document.getElementById(
+    "money"
+  ).textContent =
+    money.toLocaleString("vi-VN");
 
-localStorage.setItem(
-"KML_MONEY",
-money
-);
+}
+
+
+function addMoney(amount){
+
+  if(x2Active){
+    amount*=2;
+  }
+
+  money+=amount;
+
+  updateMoney();
 
 }
 
 
 /* =========================
-DANH SÁCH HÌNH
+   GAME
 ========================= */
 
-const images=[
+function createGame(){
 
-{
-name:"SIS SEVEN",
-url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSk_IkbBMOn5rnCtTu_kBueS9qYKpUTySy0KlS2XDHOvxkH0-1vzeTQMB3n3WfYivGpYFsP9sOmdRURqj0xALvILinz1-XB7ssyiDHw5mPGdhbl_5Cwyw&s&ec=121970951"
-},
+  const grid =
+    document.getElementById(
+      "grid"
+    );
 
-{
-name:"MÈO_S1",
-url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCuFpNfr2yA_EVieTcA4Am65CF_mclqKmG1Qy_TNuNoA&s"
-},
+  grid.innerHTML="";
 
-{
-name:"ĐÌNH BẮC",
-url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfnrA94V-uH0QTwx8d3y9sC4FIiLt08xe-sKEgBdSyzg&s=10"
-},
+  gameOver=false;
 
-{
-name:"MÈO_839BN",
-url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRT7jNTV25fuYk_30t3xmYbXjwp4KztajDRVWQOBhwRZzDcVfJeT-5U29aoFp4tUwWxWCYzx5AF5tG16eGljqc50QEWKAX4lj5Rcmez&s&ec=121970951"
-},
+  targetIndex =
+    Math.floor(
+      Math.random() *
+      gameImages.length
+    );
 
-{
-name:"KAITO KID",
-url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZXax5hILWT6adudAq3zzB8HXCGmp9-FUZhF9z_iPGOg&s=10"
-},
 
-{
-name:"HOÀNG HÊN",
-url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU1IjLS1Ci0SllgL4UeavqFMTB798Xtw86p6yms9b8iw&s"
-},
+  document.getElementById(
+    "missionImage"
+  ).src =
+    gameImages[targetIndex];
 
-{
-name:"XUÂN SON",
-url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuRfz-3He-62DKU3Bq1B3rKP4zbWTwchgXGZnZL9b24g&s"
-},
 
-{
-name:"ẾCH",
-url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBRwZuVFRvkD5YA01JNXLFgtAkKRxv6JwddzQ17ASCrpuwk9Tv7yVwY5GqEkVoYiwKhrAPZywbSL8S4N_3tEwfoyrNwdjVm9YCLw5S&s&ec=121970951"
-},
+  document.getElementById(
+    "message"
+  ).textContent =
+    "Hãy tìm đúng hình!";
 
-{
-name:"DRAGON TL",
-url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdXpha5K4xlKYLPSl3Fq41aPkOdWBqNnoXpNZ306p9KMkmLm9Na5IVi7GK8bpbd6M2UqeZJYX_Zq4BQVhG84mKwqMHv248o1Lv_QZ2&s&ec=121970951"
-},
 
-{
-name:"MÈO Combine",
-url:"https://drive.google.com/uc?export=view&id=1I5oq3hHZ5GnEwX5xYyx2OIH0uPTI-y_g"
-},
+  document.getElementById(
+    "message"
+  ).className =
+    "message";
 
-{
-name:"KONOSUBA",
-url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiap4wZbMp2fZysJXawwZUq7nzp33rVMO6HWe15v0clg&s=10"
+
+  document.getElementById(
+    "restartBtn"
+  ).style.display =
+    "none";
+
+
+  const choices=[
+    targetIndex
+  ];
+
+
+  while(choices.length<4){
+
+    const r =
+      Math.floor(
+        Math.random() *
+        gameImages.length
+      );
+
+    if(!choices.includes(r)){
+      choices.push(r);
+    }
+
+  }
+
+
+  choices.sort(
+    () => Math.random()-.5
+  );
+
+
+  choices.forEach(index=>{
+
+    const button =
+      document.createElement(
+        "button"
+      );
+
+    button.className =
+      "choice";
+
+
+    button.innerHTML=`
+
+      <img
+        src="${gameImages[index]}"
+        alt="Hình">
+
+      <div class="cover">
+        ?
+      </div>
+
+    `;
+
+
+    button.addEventListener(
+      "click",
+      function(){
+
+        /*
+          BẤM VÀO BẤT KỲ Ô HÌNH
+          → BOMNER ĐÃ TẤN CÔNG
+        */
+
+        showAttack();
+
+      }
+    );
+
+
+    gr<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>KML TEAM - Lật Hình</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
+
+html,body{
+  min-height:100%;
+}
+
+body{
+  min-height:100vh;
+  background:#081018;
+  color:#fff;
+  font-family:Arial,sans-serif;
+  overflow-x:hidden;
+}
+
+button{
+  cursor:pointer;
+}
+
+
+/* =========================
+   TIỀN
+========================= */
+
+.top-money{
+  position:fixed;
+  top:10px;
+  left:10px;
+  z-index:1000;
+
+  background:#111;
+  border:2px solid #00ff66;
+  border-radius:12px;
+
+  padding:8px 14px;
+  text-align:center;
+}
+
+.money{
+  color:#00ff66;
+  font-size:21px;
+  font-weight:bold;
+}
+
+
+/* =========================
+   HỒI SINH
+========================= */
+
+#respawnBtn{
+  position:fixed;
+  top:78px;
+  left:10px;
+  z-index:1500;
+
+  padding:9px 13px;
+
+  border-radius:12px;
+  border:2px solid #ff4444;
+
+  background:#181818;
+  color:#fff;
+
+  font-weight:bold;
+}
+
+
+/* =========================
+   NÚT TRÒN
+========================= */
+
+.circle{
+  position:fixed;
+  right:12px;
+
+  width:58px;
+  height:58px;
+
+  border-radius:50%;
+  overflow:hidden;
+
+  border:3px solid #fff;
+  background:#000;
+
+  z-index:2000;
+}
+
+.circle img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+#codeBtn{
+  top:12px;
+  border-color:#ffd000;
+}
+
+#eventBtn{
+  top:80px;
+  border-color:#ff3b3b;
+}
+
+#giftBtn{
+  top:148px;
+  border-color:#ffd000;
+}
+
+#howBtn{
+  top:216px;
+  border-color:#00d9ff;
+}
+
+#infoBtn{
+  top:284px;
+  border-color:#ff7b00;
+}
+
+#boxBtn{
+  top:352px;
+  border-color:#a855f7;
+}
+
+
+/* =========================
+   GAME
+========================= */
+
+#game{
+  width:94%;
+  max-width:430px;
+
+  margin:100px auto 30px;
+
+  text-align:center;
+}
+
+.mission-title{
+  background:#151515;
+
+  border:2px solid #fff;
+  border-radius:13px;
+
+  padding:12px;
+
+  font-weight:bold;
+}
+
+.mission-image{
+  width:120px;
+  height:120px;
+
+  margin:12px auto;
+
+  border-radius:15px;
+  overflow:hidden;
+
+  border:3px solid #fff;
+  background:#000;
+}
+
+.mission-image img{
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+  display:block;
+}
+
+.grid{
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:12px;
+}
+
+.choice{
+  position:relative;
+
+  width:100%;
+  aspect-ratio:1;
+
+  padding:0;
+
+  background:#000;
+
+  border:3px solid #fff;
+  border-radius:15px;
+
+  overflow:hidden;
+  user-select:none;
+}
+
+.choice img{
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+  display:block;
+}
+
+.cover{
+  position:absolute;
+  inset:0;
+
+  z-index:5;
+
+  display:flex;
+
+  justify-content:center;
+  align-items:center;
+
+  background:#202832;
+
+  font-size:40px;
+  font-weight:bold;
+}
+
+.choice.open .cover{
+  display:none;
+}
+
+.choice.correct{
+  border-color:#00ff66;
+  box-shadow:0 0 18px #00ff66;
+}
+
+.choice.wrong{
+  border-color:red;
+  box-shadow:0 0 18px red;
+}
+
+.message{
+  min-height:30px;
+
+  margin-top:10px;
+
+  font-weight:bold;
+}
+
+.green{
+  color:#00ff66;
+}
+
+.red{
+  color:red;
+}
+
+.countdown{
+  min-height:30px;
+
+  margin-top:8px;
+
+  color:#ffd000;
+
+  font-size:21px;
+
+  font-weight:bold;
+}
+
+.action{
+  width:100%;
+
+  margin-top:10px;
+
+  padding:12px;
+
+  border:0;
+  border-radius:12px;
+
+  background:#00a844;
+
+  color:#fff;
+
+  font-weight:bold;
+}
+
+#restartBtn{
+  display:none;
+
+  background:#1565c0;
+  border:2px solid #42a5f5;
+}
+
+
+/* =========================
+   X2
+========================= */
+
+#x2EventBtn{
+  position:relative;
+
+  width:74px;
+  height:74px;
+
+  margin:18px auto 0;
+
+  border:4px solid #ff3b3b;
+
+  border-radius:50%;
+
+  overflow:hidden;
+
+  background:#000;
+
+  z-index:20;
+}
+
+#x2EventBtn img{
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+}
+
+
+/* =========================
+   OVERLAY
+========================= */
+
+.overlay{
+  position:fixed;
+  inset:0;
+
+  display:none;
+
+  justify-content:center;
+  align-items:center;
+
+  background:rgba(0,0,0,.88);
+
+  z-index:10000;
+
+  padding:15px;
+}
+
+.panel,
+.event-panel,
+.info-panel{
+  width:100%;
+  max-width:420px;
+
+  max-height:94vh;
+
+  overflow:auto;
+
+  background:#141c25;
+
+  border:3px solid #ffd000;
+
+  border-radius:20px;
+
+  padding:20px;
+
+  text-align:center;
+}
+
+.event-panel{
+  border-color:#ff3b3b;
+}
+
+.info-panel{
+  background:#111923;
+  border-color:#ff7b00;
+}
+
+.panel h2,
+.event-panel h2,
+.info-panel h2{
+  margin-bottom:15px;
+}
+
+.panel h2{
+  color:#ffd000;
+}
+
+.event-panel h2{
+  color:#ff3b3b;
+}
+
+.info-panel h2{
+  color:#ff9d32;
+}
+
+.close{
+  width:100%;
+
+  padding:12px;
+
+  margin-top:12px;
+
+  background:#333;
+
+  color:#fff;
+
+  border:0;
+
+  border-radius:12px;
+
+  font-weight:bold;
+}
+
+input{
+  width:100%;
+
+  padding:13px;
+
+  background:#000;
+
+  color:#fff;
+
+  border:2px solid #555;
+
+  border-radius:12px;
+
+  text-align:center;
+
+  font-size:16px;
+}
+
+
+/* =========================
+   HÌNH HIỆN KHI ẤN MENU
+========================= */
+
+#clickImagePopup{
+  position:fixed;
+  inset:0;
+
+  display:none;
+
+  justify-content:center;
+  align-items:center;
+
+  background:rgba(0,0,0,.88);
+
+  z-index:1000000;
+
+  padding:20px;
+}
+
+.click-image-box{
+  width:100%;
+  max-width:350px;
+
+  background:#111;
+
+  border:3px solid #00ff66;
+
+  border-radius:20px;
+
+  padding:18px;
+
+  text-align:center;
+}
+
+.click-image-box h2{
+  color:#00ff66;
+  margin-bottom:15px;
+}
+
+.click-image-box img{
+  width:100%;
+  max-height:350px;
+
+  object-fit:contain;
+
+  border-radius:15px;
+  border:2px solid #fff;
+
+  background:#000;
+}
+
+.click-close{
+  width:100%;
+
+  margin-top:15px;
+
+  padding:13px;
+
+  border:0;
+  border-radius:12px;
+
+  background:#00a844;
+
+  color:#fff;
+
+  font-weight:bold;
+}
+
+
+/* =========================
+   BOMNER THÔNG BÁO
+========================= */
+
+#hackerAlert{
+  position:fixed;
+  inset:0;
+
+  display:flex;
+
+  justify-content:center;
+  align-items:center;
+
+  background:rgba(0,0,0,.93);
+
+  z-index:99999999;
+
+  padding:18px;
+}
+
+.hacker-box{
+  width:100%;
+  max-width:410px;
+
+  padding:25px 20px;
+
+  text-align:center;
+
+  background:#100000;
+
+  border:4px solid red;
+
+  border-radius:20px;
+
+  box-shadow:
+    0 0 25px red,
+    0 0 60px red;
+}
+
+.hacker-icon{
+  font-size:50px;
+  margin-bottom:10px;
+}
+
+.hacker-box h2{
+  color:red;
+
+  font-size:25px;
+
+  margin-bottom:15px;
+}
+
+.hacker-text{
+  font-size:17px;
+
+  font-weight:bold;
+
+  line-height:1.5;
+}
+
+.hacker-name{
+  margin-top:15px;
+
+  color:red;
+
+  font-size:18px;
+
+  font-weight:bold;
+}
+
+.hacker-box button{
+  width:100%;
+
+  margin-top:20px;
+
+  padding:13px;
+
+  border:2px solid red;
+
+  border-radius:12px;
+
+  background:#250000;
+
+  color:#fff;
+
+  font-weight:bold;
+}
+
+
+/* =========================
+   BOMNER CHẠY
+========================= */
+
+#bomnerRun{
+  position:fixed;
+
+  left:0;
+  top:0;
+
+  width:165px;
+
+  text-align:center;
+
+  z-index:9999999;
+
+  pointer-events:none;
+
+  animation:bomnerMove 12s linear infinite;
+}
+
+#bomnerRun img{
+  width:60px;
+  height:60px;
+
+  object-fit:cover;
+
+  border:3px solid red;
+
+  border-radius:12px;
+
+  display:block;
+
+  margin:auto;
+}
+
+.bomnerTitle{
+  margin-top:3px;
+
+  color:red;
+
+  font-size:20px;
+
+  font-weight:900;
+
+  white-space:nowrap;
+}
+
+.chuotText{
+  margin-top:2px;
+
+  color:#fff;
+
+  font-size:11px;
+
+  font-weight:bold;
+
+  white-space:nowrap;
+}
+
+@keyframes bomnerMove{
+
+  0%{
+    transform:translate(0,0);
+  }
+
+  25%{
+    transform:translate(
+      calc(100vw - 165px),
+      0
+    );
+  }
+
+  50%{
+    transform:translate(
+      calc(100vw - 165px),
+      calc(100vh - 125px)
+    );
+  }
+
+  75%{
+    transform:translate(
+      0,
+      calc(100vh - 125px)
+    );
+  }
+
+  100%{
+    transform:translate(0,0);
+  }
+
+}
+
+
+/* =========================
+   BOMNER KHẮP WEBSITE
+========================= */
+
+#bomnerCopies{
+  position:fixed;
+
+  inset:0;
+
+  pointer-events:none;
+
+  z-index:9999997;
+}
+
+.bomner-copy{
+  position:absolute;
+
+  width:90px;
+
+  text-align:center;
+
+  animation:bomnerBlink .8s infinite alternate;
+}
+
+.bomner-copy img{
+  width:55px;
+  height:55px;
+
+  object-fit:cover;
+
+  border:2px solid red;
+
+  border-radius:10px;
+
+  display:block;
+
+  margin:auto;
+}
+
+.bomner-copy span{
+  display:block;
+
+  color:red;
+
+  font-size:11px;
+
+  font-weight:900;
+
+  white-space:nowrap;
+}
+
+@keyframes bomnerBlink{
+
+  from{
+    opacity:.25;
+    transform:scale(.9);
+  }
+
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+
+}
+
+
+/* =========================
+   MÀN HÌNH TẤN CÔNG
+========================= */
+
+#attackOverlay{
+  position:fixed;
+  inset:0;
+
+  display:none;
+
+  justify-content:center;
+  align-items:center;
+
+  background:#000;
+
+  z-index:999999999;
+
+  padding:20px;
+
+  animation:attackFlash .15s infinite alternate;
+}
+
+.attackBox{
+  width:100%;
+  max-width:430px;
+
+  padding:25px 18px;
+
+  text-align:center;
+
+  background:#120000;
+
+  border:5px solid red;
+
+  border-radius:22px;
+
+  box-shadow:
+    0 0 30px red,
+    0 0 80px red;
+}
+
+.attackBox img{
+  width:190px;
+  height:190px;
+
+  object-fit:cover;
+
+  border:4px solid red;
+
+  border-radius:20px;
+
+  display:block;
+
+  margin:auto;
+}
+
+.attackBox h1{
+  margin-top:20px;
+
+  color:red;
+
+  font-size:32px;
+
+  line-height:1.1;
+
+  font-weight:900;
+
+  animation:textFlash .15s infinite alternate;
+}
+
+.attackBox p{
+  margin-top:12px;
+
+  color:#fff;
+
+  font-size:20px;
+
+  font-weight:bold;
+}
+
+.attackSmall{
+  margin-top:8px;
+
+  color:red !important;
+
+  font-size:14px !important;
+}
+
+@keyframes attackFlash{
+
+  from{
+    filter:brightness(.8);
+  }
+
+  to{
+    filter:brightness(1.5);
+  }
+
+}
+
+@keyframes textFlash{
+
+  from{
+    opacity:.3;
+    transform:scale(.98);
+  }
+
+  to{
+    opacity:1;
+    transform:scale(1.02);
+  }
+
+}
+
+
+/* =========================
+   LAG GIẢ NHẸ
+========================= */
+
+#fpsLagEffect{
+  position:fixed;
+  inset:0;
+
+  display:none;
+
+  pointer-events:none;
+
+  z-index:9999998;
+
+  background:rgba(255,0,0,.04);
+}
+
+body.fps-lag #fpsLagEffect{
+  display:block;
+
+  animation:
+    fakeLagFlash
+    .12s
+    steps(2,end)
+    infinite;
+}
+
+@keyframes fakeLagFlash{
+
+  0%{
+    opacity:0;
+  }
+
+  50%{
+    opacity:.7;
+  }
+
+  100%{
+    opacity:0;
+  }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:360px){
+
+  .circle{
+    width:50px;
+    height:50px;
+
+    right:8px;
+  }
+
+  #eventBtn{
+    top:70px;
+  }
+
+  #giftBtn{
+    top:128px;
+  }
+
+  #howBtn{
+    top:186px;
+  }
+
+  #infoBtn{
+    top:244px;
+  }
+
+  #boxBtn{
+    top:302px;
+  }
+
+  #bomnerRun{
+    width:140px;
+  }
+
+  #bomnerRun img{
+    width:50px;
+    height:50px;
+  }
+
+  .bomnerTitle{
+    font-size:17px;
+  }
+
+  .attackBox h1{
+    font-size:25px;
+  }
+
+}
+
+
+/* =========================
+   GIẢM CHUYỂN ĐỘNG
+========================= */
+
+@media(prefers-reduced-motion:reduce){
+
+  #bomnerRun{
+    animation:none;
+
+    left:50%;
+    top:10px;
+
+    transform:translateX(-50%);
+  }
+
+  .bomner-copy{
+    animation:none;
+  }
+
+  #fpsLagEffect{
+    display:none !important;
+  }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HIỆU ỨNG LAG
+========================= -->
+
+<div id="fpsLagEffect"></div>
+
+
+<!-- =========================
+     THÔNG BÁO BAN ĐẦU
+========================= -->
+
+<div id="hackerAlert">
+
+  <div class="hacker-box">
+
+    <div class="hacker-icon">
+      ⚠️
+    </div>
+
+    <h2>
+      WEBSITE ĐÃ BỊ TẤN CÔNG
+    </h2>
+
+    <p class="hacker-text">
+      WEBSITE ĐÃ BỊ TẤN CÔNG BỞI HACKER
+    </p>
+
+    <p class="hacker-name">
+      BOMNER ©BOMNER HACKER VIP
+    </p>
+
+    <button onclick="closeHackerAlert()">
+      TIẾP TỤC
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     BOMNER CHẠY KHẮP MÀN HÌNH
+========================= -->
+
+<div id="bomnerRun">
+
+  <img
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtAbHTsu8FWDGcLQs94N89kd0J9zPLeLjNj-vUSxCoQr1_eObOzhO6QUc&s"
+    alt="BOMNER"
+  >
+
+  <div class="bomnerTitle">
+    HACKER BOMNER
+  </div>
+
+  <div class="chuotText">
+    CHUỘT MỞ WEBSITE IB
+  </div>
+
+</div>
+
+
+<!-- =========================
+     BOMNER COPY
+========================= -->
+
+<div id="bomnerCopies"></div>
+
+
+<!-- =========================
+     TIỀN
+========================= -->
+
+<div class="top-money">
+
+  💰 TIỀN
+
+  <div
+    class="money"
+    id="money">
+    0
+  </div>
+
+</div>
+
+
+<!-- =========================
+     HỒI SINH
+========================= -->
+
+<button id="respawnBtn">
+  ❤️ HỒI SINH
+</button>
+
+
+<!-- =========================
+     MENU
+========================= -->
+
+<button
+  class="circle"
+  id="codeBtn">
+
+  <img
+    src="https://via.placeholder.com/100/ffd000/000000?text=CODE"
+    alt="CODE">
+
+</button>
+
+
+<button
+  class="circle"
+  id="eventBtn">
+
+  <img
+    src="https://via.placeholder.com/100/ff3333/ffffff?text=X2"
+    alt="X2">
+
+</button>
+
+
+<button
+  class="circle"
+  id="giftBtn">
+
+  <img
+    src="https://via.placeholder.com/100/ffd000/000000?text=GIFT"
+    alt="GIFT">
+
+</button>
+
+
+<button
+  class="circle"
+  id="howBtn">
+
+  <img
+    src="https://via.placeholder.com/100/00d9ff/000000?text=?"
+    alt="HOW">
+
+</button>
+
+
+<button
+  class="circle"
+  id="infoBtn">
+
+  <img
+    src="https://via.placeholder.com/100/ff7b00/ffffff?text=INFO"
+    alt="INFO">
+
+</button>
+
+
+<button
+  class="circle"
+  id="boxBtn">
+
+  <img
+    src="https://via.placeholder.com/100/a855f7/ffffff?text=BOX"
+    alt="BOX">
+
+</button>
+
+
+<!-- =========================
+     GAME
+========================= -->
+
+<main id="game">
+
+  <div class="mission-title">
+    🎯 NHIỆM VỤ: TÌM ĐÚNG HÌNH
+  </div>
+
+
+  <div class="mission-image">
+
+    <img
+      id="missionImage"
+      alt="Mục tiêu"
+    >
+
+  </div>
+
+
+  <div
+    class="grid"
+    id="grid">
+  </div>
+
+
+  <div
+    class="message"
+    id="message">
+
+    Hãy tìm đúng hình!
+
+  </div>
+
+
+  <div
+    class="countdown"
+    id="countdown">
+  </div>
+
+
+  <button
+    class="action"
+    id="restartBtn">
+
+    🔄 CHƠI LẠI
+
+  </button>
+
+
+  <button
+    id="x2EventBtn">
+
+    <img
+      src="https://via.placeholder.com/100/ff3333/ffffff?text=X2"
+      alt="X2">
+
+  </button>
+
+</main>
+
+
+<!-- =========================
+     CODE PANEL
+========================= -->
+
+<div
+  class="overlay"
+  id="codePanel">
+
+  <div class="panel">
+
+    <h2>
+      🔑 NHẬP CODE
+    </h2>
+
+    <input
+      id="codeInput"
+      placeholder="Nhập code...">
+
+    <button
+      class="action"
+      id="codeConfirm">
+
+      XÁC NHẬN
+
+    </button>
+
+    <div
+      class="message"
+      id="codeMessage">
+    </div>
+
+    <button
+      class="close"
+      data-close="codePanel">
+
+      ĐÓNG
+
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     EVENT PANEL
+========================= -->
+
+<div
+  class="overlay"
+  id="eventPanel">
+
+  <div class="event-panel">
+
+    <h2>
+      🔥 EVENT X2 TIỀN
+    </h2>
+
+    <img
+      src="https://via.placeholder.com/150/ff3333/ffffff?text=X2"
+      alt="X2"
+      style="
+        width:100px;
+        height:100px;
+        border-radius:15px;
+      ">
+
+    <p style="margin-top:12px">
+      Event X2 tiền đang hoạt động!
+    </p>
+
+    <button
+      class="action"
+      id="activateX2">
+
+      KÍCH HOẠT X2
+
+    </button>
+
+    <button
+      class="close"
+      data-close="eventPanel">
+
+      ĐÓNG
+
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     GIFT
+========================= -->
+
+<div
+  class="overlay"
+  id="giftPanel">
+
+  <div class="panel">
+
+    <h2>
+      🎁 QUÀ TẶNG
+    </h2>
+
+    <p>
+      Nhận phần thưởng miễn phí.
+    </p>
+
+    <button
+      class="action"
+      id="claimGift">
+
+      NHẬN QUÀ
+
+    </button>
+
+    <div
+      class="message"
+      id="giftMessage">
+    </div>
+
+    <button
+      class="close"
+      data-close="giftPanel">
+
+      ĐÓNG
+
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     HOW
+========================= -->
+
+<div
+  class="overlay"
+  id="howPanel">
+
+  <div class="panel">
+
+    <h2>
+      ❓ CÁCH CHƠI
+    </h2>
+
+    <p style="line-height:1.7">
+
+      1️⃣ Xem hình mục tiêu.<br>
+      2️⃣ Lật các ô bên dưới.<br>
+      3️⃣ Tìm đúng hình mục tiêu.<br>
+      4️⃣ Đúng → nhận tiền.<br>
+      5️⃣ Sai → thua lượt.
+
+    </p>
+
+    <button
+      class="close"
+      data-close="howPanel">
+
+      ĐÓNG
+
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     INFO
+========================= -->
+
+<div
+  class="overlay"
+  id="infoPanel">
+
+  <div class="info-panel">
+
+    <h2>
+      ℹ️ THÔNG TIN
+    </h2>
+
+    <p style="line-height:1.7">
+
+      <b>KML TEAM</b><br>
+      GAME LẬT HÌNH<br><br>
+      Phiên bản: 1.0
+
+    </p>
+
+    <button
+      class="close"
+      data-close="infoPanel">
+
+      ĐÓNG
+
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     BOX
+========================= -->
+
+<div
+  class="overlay"
+  id="boxPanel">
+
+  <div class="panel">
+
+    <h2>
+      📦 HỘP PHẦN THƯỞNG
+    </h2>
+
+    <p>
+      Mở hộp để nhận tiền ngẫu nhiên.
+    </p>
+
+    <button
+      class="action"
+      id="openBox">
+
+      MỞ HỘP
+
+    </button>
+
+    <div
+      class="message"
+      id="boxMessage">
+    </div>
+
+    <button
+      class="close"
+      data-close="boxPanel">
+
+      ĐÓNG
+
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     POPUP HÌNH
+========================= -->
+
+<div id="clickImagePopup">
+
+  <div class="click-image-box">
+
+    <h2>
+      🖼️ BOMNER
+    </h2>
+
+    <img
+      id="clickImage"
+      src=""
+      alt="BOMNER">
+
+    <button
+      class="click-close"
+      onclick="closeClickImage()">
+
+      ĐÓNG
+
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     MÀN HÌNH BOMNER ĐÃ TẤN CÔNG
+========================= -->
+
+<div id="attackOverlay">
+
+  <div class="attackBox">
+
+    <img
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtAbHTsu8FWDGcLQs94N89kd0J9zPLeLjNj-vUSxCoQr1_eObOzhO6QUc&s"
+      alt="BOMNER">
+
+    <h1>
+      BOMNER ĐÃ TẤN CÔNG
+    </h1>
+
+    <p>
+      HACKER BOMNER VIP
+    </p>
+
+    <p class="attackSmall">
+      WEBSITE ĐANG BỊ BOMNER CHIẾM QUYỀN
+    </p>
+
+  </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   CẤU HÌNH
+========================= */
+
+const BOMNER_IMAGE =
+"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtAbHTsu8FWDGcLQs94N89kd0J9zPLeLjNj-vUSxCoQr1_eObOzhO6QUc&s";
+
+
+const gameImages = [
+
+  "https://via.placeholder.com/300/ff4444/ffffff?text=1",
+
+  "https://via.placeholder.com/300/00aa55/ffffff?text=2",
+
+  "https://via.placeholder.com/300/2255cc/ffffff?text=3",
+
+  "https://via.placeholder.com/300/aa55ff/ffffff?text=4",
+
+  "https://via.placeholder.com/300/ff9900/ffffff?text=5",
+
+  "https://via.placeholder.com/300/00cccc/ffffff?text=6"
 
 ];
 
-const COVER_IMAGE=
-"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQe1JoxM01bfqqBAoVx4p6Qm5AqRrxYeAFmmssJ_tRvng&s=10";
 
+let targetIndex=0;
 
-let currentMission=null;
-let gameLocked=false;
-let countdownTimer=null;
-let eventMode=false;
+let gameOver=false;
+
+let money=0;
+
+let x2Active=false;
 
 
 /* =========================
-RANDOM
+   TIỀN
 ========================= */
 
-function randomItem(arr){
+function updateMoney(){
 
-return arr[
-Math.floor(
-Math.random()*arr.length
-)
-];
-
-}
-
-function shuffle(arr){
-
-arr=[...arr];
-
-for(
-let i=arr.length-1;
-i>0;
-i--
-){
-
-let j=Math.floor(
-Math.random()*(i+1)
-);
-
-[arr[i],arr[j]]=
-[arr[j],arr[i]];
+  document.getElementById(
+    "money"
+  ).textContent =
+    money.toLocaleString("vi-VN");
 
 }
 
-return arr;
+
+function addMoney(amount){
+
+  if(x2Active){
+    amount*=2;
+  }
+
+  money+=amount;
+
+  updateMoney();
 
 }
 
 
 /* =========================
-GAME
+   GAME
 ========================= */
 
-function newGame(){
+function createGame(){
 
-if(countdownTimer){
+  const grid =
+    document.getElementById(
+      "grid"
+    );
 
-clearInterval(countdownTimer);
-countdownTimer=null;
+  grid.innerHTML="";
 
-}
+  gameOver=false;
 
-gameLocked=false;
+  targetIndex =
+    Math.floor(
+      Math.random() *
+      gameImages.length
+    );
 
-document.getElementById(
-"gameCountdown"
-).textContent="";
 
-document.getElementById(
-"gameMessage"
-).textContent="";
+  document.getElementById(
+    "missionImage"
+  ).src =
+    gameImages[targetIndex];
 
-document.getElementById(
-"restartBtn"
-).style.display="none";
 
+  document.getElementById(
+    "message"
+  ).textContent =
+    "Hãy tìm đúng hình!";
 
-currentMission=randomItem(images);
 
+  document.getElementById(
+    "message"
+  ).className =
+    "message";
 
-document.getElementById(
-"missionTitle"
-).textContent=
-"NHIỆM VỤ: "+
-currentMission.name;
 
+  document.getElementById(
+    "restartBtn"
+  ).style.display =
+    "none";
 
-document.getElementById(
-"missionImage"
-).src=
-currentMission.url;
 
+  const choices=[
+    targetIndex
+  ];
 
-const opts=shuffle([
 
-currentMission,
+  while(choices.length<4){
 
-...shuffle(
-images.filter(
-x=>x.url!==currentMission.url
-)
-).slice(0,5)
+    const r =
+      Math.floor(
+        Math.random() *
+        gameImages.length
+      );
 
-]);
+    if(!choices.includes(r)){
+      choices.push(r);
+    }
 
+  }
 
-const grid=
-document.getElementById(
-"gameGrid"
-);
 
-grid.innerHTML="";
+  choices.sort(
+    () => Math.random()-.5
+  );
 
 
-opts.forEach(item=>{
+  choices.forEach(index=>{
 
-let b=
-document.createElement("div");
+    const button =
+      document.createElement(
+        "button"
+      );
 
-b.className="choice";
+    button.className =
+      "choice";
 
 
-let img=
-document.createElement("img");
+    button.innerHTML=`
 
-img.className="real-image";
-img.src=item.url;
+      <img
+        src="${gameImages[index]}"
+        alt="Hình">
 
+      <div class="cover">
+        ?
+      </div>
 
-let cover=
-document.createElement("img");
+    `;
 
-cover.className="cover";
-cover.src=COVER_IMAGE;
 
+    button.addEventListener(
+      "click",
+      function(){
 
-b.append(img,cover);
+        /*
+          BẤM VÀO BẤT KỲ Ô HÌNH
+          → BOMNER ĐÃ TẤN CÔNG
+        */
 
+        showAttack();
 
-b.onclick=()=>{
-choose(b,item,false);
-};
+      }
+    );
 
 
-grid.appendChild(b);
-
-});
-
-}
-
-
-/* =========================
-CHỌN HÌNH
-========================= */
-
-function choose(box,item,isEvent){
-
-if(
-gameLocked||
-box.classList.contains("open")
-)
-return;
-
-
-box.classList.add("open");
-
-
-if(
-item.url===currentMission.url
-){
-
-gameLocked=true;
-
-box.classList.add("correct");
-
-
-let reward=isEvent?60:30;
-
-money+=reward;
-
-updateMoney();
-
-
-document.getElementById(
-"gameMessage"
-).innerHTML=
-'<span class="green">'+
-"CHÍNH XÁC! +"+
-reward+
-" TIỀN"+
-"</span>";
-
-
-setTimeout(()=>{
-
-if(isEvent){
-closeEvent();
-}
-
-newGame();
-
-},1800);
-
-}
-
-else{
-
-gameLocked=true;
-
-box.classList.add("wrong");
-
-
-document.getElementById(
-"gameMessage"
-).innerHTML=
-'<span class="red">'+
-"SAI! HẾT LƯỢT"+
-"</span>";
-
-
-/* EVENT SAI = RESET NGAY */
-
-if(isEvent){
-
-setTimeout(()=>{
-
-closeEvent();
-
-newGame();
-
-},500);
-
-return;
-
-}
-
-
-/* GAME THƯỜNG SAI = 10 GIÂY */
-
-let seconds=10;
-
-const cd=
-document.getElementById(
-"gameCountdown"
-);
-
-cd.textContent=
-"CHƠI LẠI SAU: "+
-seconds+
-" GIÂY";
-
-
-countdownTimer=
-setInterval(()=>{
-
-seconds--;
-
-if(seconds>0){
-
-cd.textContent=
-"CHƠI LẠI SAU: "+
-seconds+
-" GIÂY";
-
-}
-else{
-
-clearInterval(
-countdownTimer
-);
-
-countdownTimer=null;
-
-cd.textContent=
-"ĐÃ CÓ THỂ CHƠI LẠI";
-
-
-document.getElementById(
-"restartBtn"
-).style.display=
-"block";
-
-}
-
-},1000);
-
-}
-
-}
-
-
-/* =========================
-CHƠI LẠI
-========================= */
-
-document.getElementById(
-"restartBtn"
-).onclick=()=>{
-
-if(!countdownTimer){
-
-newGame();
-
-}
-
-};
-
-
-/* =========================
-EVENT
-========================= */
-
-document.getElementById(
-"eventCircle"
-).onclick=()=>{
-
-document.getElementById(
-"eventOverlay"
-).style.display=
-"flex";
-
-};
-
-
-document.getElementById(
-"closeEvent"
-).onclick=()=>{
-
-closeEvent();
-
-};
-
-
-function closeEvent(){
-
-eventMode=false;
-
-document.getElementById(
-"eventOverlay"
-).style.display=
-"none";
-
-}
-
-
-/* =========================
-CHƠI EVENT
-========================= */
-
-document.getElementById(
-"playEvent"
-).onclick=()=>{
-
-eventMode=true;
-
-document.getElementById(
-"eventOverlay"
-).style.display=
-"none";
-
-startEventGame();
-
-};
-
-
-function startEventGame(){
-
-gameLocked=false;
-
-document.getElementById(
-"gameMessage"
-).textContent="";
-
-
-currentMission=randomItem(images);
-
-
-document.getElementById(
-"missionTitle"
-).textContent=
-"🎪 EVENT: "+
-currentMission.name;
-
-
-document.getElementById(
-"missionImage"
-).src=
-currentMission.url;
-
-
-const opts=shuffle([
-
-currentMission,
-
-...shuffle(
-images.filter(
-x=>x.url!==currentMission.url
-)
-).slice(0,5)
-
-]);
-
-
-const grid=
-document.getElementById(
-"gameGrid"
-);
-
-grid.innerHTML="";
-
-
-opts.forEach(item=>{
-
-let b=
-document.createElement("div");
-
-b.className="choice";
-
-
-let img=
-document.createElement("img");
-
-img.className="real-image";
-img.src=item.url;
-
-
-let cover=
-document.createElement("img");
-
-cover.className="cover";
-cover.src=COVER_IMAGE;
-
-
-b.append(img,cover);
-
-
-b.onclick=()=>{
-choose(b,item,true);
-};
-
-
-grid.appendChild(b);
-
-});
-
-}
-
-
-/* =========================
-THƯỞNG THỜI GIAN CHƠI
-10 - 30 PHÚT
-========================= */
-
-const PLAY_REWARD_END=
-"KML_PLAY_REWARD_END";
-
-const PLAY_REWARD_GIVEN=
-"KML_PLAY_REWARD_GIVEN";
-
-let rewardEnd=
-Number(
-localStorage.getItem(
-PLAY_REWARD_END
-)||0
-);
-
-let rewardGiven=
-localStorage.getItem(
-PLAY_REWARD_GIVEN
-)==="1";
-
-
-if(!rewardEnd){
-
-const minutes=
-Math.floor(
-Math.random()*21
-)+10;
-
-rewardEnd=
-Date.now()+
-minutes*60*1000;
-
-localStorage.setItem(
-PLAY_REWARD_END,
-rewardEnd
-);
-
-}
-
-setInterval(()=>{
-
-if(
-!rewardGiven &&
-Date.now()>=rewardEnd
-){
-
-rewardGiven=true;
-
-localStorage.setItem(
-PLAY_REWARD_GIVEN,
-"1"
-);
-
-
-const reward=
-Math.floor(
-Math.random()*21
-)+10;
-
-
-money+=reward;
-
-updateMoney();
-
-
-document.getElementById(
-"playRewardMoney"
-).textContent=
-"+"+
-reward+
-" TIỀN";
-
-
-document.getElementById(
-"playRewardOverlay"
-).style.display=
-"flex";
-
-}
-
-},1000);
-
-
-document.getElementById(
-"closeReward"
-).onclick=()=>{
-
-document.getElementById(
-"playRewardOverlay"
-).style.display=
-"none";
-
-};
-
-
-/* =========================
-UPDATE CHỈ HIỆN 1 LẦN
-========================= */
-
-const UPDATE_DONE_KEY=
-"KML_UPDATE_DONE";
-
-
-let updateDone=
-localStorage.getItem(
-UPDATE_DONE_KEY
-)==="1";
-
-
-const updateScreen=
-document.getElementById(
-"updateScreen"
-);
-
-const updateButton=
-document.getElementById(
-"updateButton"
-);
-
-const loadingOverlay=
-document.getElementById(
-"loadingOverlay"
-);
-
-const updateCountdown=
-document.getElementById(
-"updateCountdown"
-);
-
-
-if(updateDone){
-
-updateScreen.style.display=
-"none";
-
-updateButton.style.display=
-"none";
-
-}
-else{
-
-updateScreen.style.display=
-"flex";
-
-
-let updateEnd=
-Date.now()+20000;
-
-
-function update20Seconds(){
-
-const remaining=
-Math.max(
-0,
-updateEnd-Date.now()
-);
-
-
-const seconds=
-Math.ceil(
-remaining/1000
-);
-
-
-updateCountdown.textContent=
-seconds;
-
-
-if(remaining<=0){
-
-updateCountdown.textContent=
-"0";
-
-
-updateScreen.style.display=
-"none";
-
-
-updateButton.style.display=
-"block";
-
-
-clearInterval(updateTimer);
-
-}
-
-}
-
-
-update20Seconds();
-
-
-const updateTimer=
-setInterval(
-update20Seconds,
-100
-);
-
-
-/* =========================
-LOADING 2 PHÚT
-========================= */
-
-updateButton.onclick=()=>{
-
-updateButton.style.display=
-"none";
-
-loadingOverlay.style.display=
-"flex";
-
-
-let start=
-Date.now();
-
-const duration=
-2*60*1000;
-
-
-function loading(){
-
-let elapsed=
-Date.now()-start;
-
-
-let percent=
-Math.min(
-100,
-Math.floor(
-elapsed/duration*100
-)
-);
-
-
-document.getElementById(
-"loadingProgress"
-).style.width=
-percent+"%";
-
-
-document.getElementById(
-"loadingPercent"
-).textContent=
-percent+"%";
-
-
-if(percent>=100){
-
-loadingOverlay.style.display=
-"none";
-
-
-localStorage.setItem(
-UPDATE_DONE_KEY,
-"1"
-);
-
-}
-else{
-
-requestAnimationFrame(
-loading
-);
-
-}
-
-}
-
-
-loading();
-
-};
-
-}
-
-
-/* =========================
-KHỞI ĐỘNG
-========================= */
-
-updateMoney();
-
-newGame();
-
-</script>
-
-</body>
-    </html>
+    gr
