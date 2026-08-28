@@ -2,448 +2,645 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>KML TEAM - Lật Hình</title>
 
 <style>
 *{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
+box-sizing:border-box;
+margin:0;
+padding:0;
 }
 
 body{
-    min-height:100vh;
-    background:#081018;
-    color:white;
-    font-family:Arial,sans-serif;
+min-height:100vh;
+background:#081018;
+color:white;
+font-family:Arial,sans-serif;
 }
 
-/* KHUNG UPDATE */
 #updateScreen{
-    position:fixed;
-    inset:0;
-    z-index:999999;
-    background:rgba(0,0,0,.94);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:18px;
+position:fixed;
+inset:0;
+z-index:999999;
+background:rgba(0,0,0,.96);
+display:flex;
+justify-content:center;
+align-items:center;
+padding:18px;
 }
 
 .update-box{
-    width:100%;
-    max-width:420px;
-    background:#111923;
-    border:3px solid #ffd000;
-    border-radius:22px;
-    padding:25px 20px;
-    text-align:center;
-    box-shadow:0 0 30px rgba(255,208,0,.25);
+width:100%;
+max-width:420px;
+background:#111923;
+border:3px solid #ffd000;
+border-radius:22px;
+padding:25px 20px;
+text-align:center;
 }
 
 .update-box h2{
-    color:#ffd000;
-    font-size:25px;
-    margin-bottom:20px;
+color:#ffd000;
+font-size:25px;
+margin-bottom:20px;
 }
 
 .update-text{
-    font-size:17px;
-    line-height:1.7;
-    font-weight:bold;
+font-size:17px;
+line-height:1.7;
+font-weight:bold;
 }
 
 .update-event{
-    color:#00ff66;
-    margin-top:15px;
+color:#00ff66;
+margin-top:15px;
+line-height:1.6;
 }
 
 .update-countdown{
-    margin-top:18px;
-    font-size:28px;
-    color:#ff3333;
-    font-weight:bold;
-    letter-spacing:1px;
+margin-top:18px;
+font-size:38px;
+color:#ff3333;
+font-weight:bold;
 }
 
 .update-footer{
-    margin-top:22px;
-    color:#aaa;
-    font-size:13px;
-    line-height:1.8;
+margin-top:22px;
+color:#aaa;
+font-size:13px;
+line-height:1.8;
 }
 
-/* GAME */
+#updateButton{
+position:fixed;
+left:50%;
+bottom:25px;
+transform:translateX(-50%);
+display:none;
+padding:13px 45px;
+background:#00a844;
+color:white;
+border:2px solid #00ff66;
+border-radius:14px;
+font-size:20px;
+font-weight:bold;
+z-index:5000;
+}
+
+#loadingOverlay{
+position:fixed;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,.92);
+z-index:999998;
+padding:18px;
+}
+
+.loading-box{
+width:100%;
+max-width:420px;
+background:#111923;
+border:3px solid #00ff66;
+border-radius:20px;
+padding:28px 20px;
+text-align:center;
+}
+
+.loading-box h2{
+color:#00ff66;
+font-size:22px;
+margin-bottom:15px;
+}
+
+.loading-box p{
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.loading-bar{
+width:100%;
+height:25px;
+background:#222;
+border:2px solid white;
+border-radius:12px;
+overflow:hidden;
+}
+
+#loadingProgress{
+width:0%;
+height:100%;
+background:#00ff66;
+}
+
+#loadingPercent{
+margin-top:12px;
+color:#ffd000;
+font-size:22px;
+font-weight:bold;
+}
+
 .top-money{
-    position:fixed;
-    top:10px;
-    left:10px;
-    z-index:1000;
-    background:#111;
-    border:2px solid #00ff66;
-    border-radius:12px;
-    padding:8px 14px;
-    text-align:center;
+position:fixed;
+top:10px;
+left:10px;
+z-index:1000;
+background:#111;
+border:2px solid #00ff66;
+border-radius:12px;
+padding:8px 14px;
+text-align:center;
 }
 
 .money{
-    color:#00ff66;
-    font-size:21px;
-    font-weight:bold;
+color:#00ff66;
+font-size:21px;
+font-weight:bold;
 }
 
 #game{
-    width:94%;
-    max-width:430px;
-    margin:100px auto 30px;
-    text-align:center;
+width:94%;
+max-width:430px;
+margin:100px auto 30px;
+text-align:center;
 }
 
 .mission-title{
-    background:#151515;
-    border:2px solid white;
-    border-radius:13px;
-    padding:12px;
-    font-weight:bold;
+background:#151515;
+border:2px solid white;
+border-radius:13px;
+padding:12px;
+font-weight:bold;
 }
 
 .mission-image{
-    width:120px;
-    height:120px;
-    margin:12px auto;
-    border-radius:15px;
-    overflow:hidden;
-    border:3px solid white;
-    background:#000;
+width:120px;
+height:120px;
+margin:12px auto;
+border-radius:15px;
+overflow:hidden;
+border:3px solid white;
+background:#000;
 }
 
 .mission-image img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
+width:100%;
+height:100%;
+object-fit:cover;
 }
 
 .grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
 }
 
 .choice{
-    position:relative;
-    width:100%;
-    aspect-ratio:1;
-    background:#000;
-    border:3px solid white;
-    border-radius:15px;
-    overflow:hidden;
+position:relative;
+width:100%;
+aspect-ratio:1;
+background:#000;
+border:3px solid white;
+border-radius:15px;
+overflow:hidden;
 }
 
 .real-image,
 .cover{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:block;
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
 }
 
 .cover{
-    position:absolute;
-    inset:0;
-    z-index:5;
+position:absolute;
+inset:0;
+z-index:5;
 }
 
 .choice.open .cover{
-    display:none;
+display:none;
 }
 
 .choice.correct{
-    border-color:#00ff66;
-    box-shadow:0 0 18px #00ff66;
+border-color:#00ff66;
+box-shadow:0 0 18px #00ff66;
 }
 
 .choice.wrong{
-    border-color:red;
-    box-shadow:0 0 18px red;
+border-color:red;
+box-shadow:0 0 18px red;
 }
 
 .message{
-    min-height:30px;
-    margin-top:10px;
-    font-weight:bold;
+min-height:30px;
+margin-top:10px;
+font-weight:bold;
 }
 
 .green{
-    color:#00ff66;
+color:#00ff66;
 }
 
 .red{
-    color:red;
+color:red;
 }
 
 .countdown{
-    min-height:30px;
-    margin-top:8px;
-    color:#ffd000;
-    font-size:21px;
-    font-weight:bold;
+min-height:30px;
+margin-top:8px;
+color:#ffd000;
+font-size:21px;
+font-weight:bold;
 }
 
 .action{
-    width:100%;
-    margin-top:10px;
-    padding:12px;
-    border:0;
-    border-radius:12px;
-    background:#00a844;
-    color:white;
-    font-weight:bold;
+width:100%;
+margin-top:10px;
+padding:12px;
+border:0;
+border-radius:12px;
+background:#00a844;
+color:white;
+font-weight:bold;
 }
 
 #restartBtn{
-    display:none;
-    background:#1565c0;
-    border:2px solid #42a5f5;
+display:none;
+background:#1565c0;
+border:2px solid #42a5f5;
 }
 
-/* CỤC TẤT CẢ HÌNH */
 #collectionBtn{
-    width:100%;
-    margin-top:15px;
-    padding:13px;
-    border-radius:14px;
-    border:2px solid #a855f7;
-    background:#17101f;
-    color:#c084fc;
-    font-weight:bold;
+width:100%;
+margin-top:15px;
+padding:13px;
+border-radius:14px;
+border:2px solid #a855f7;
+background:#17101f;
+color:#c084fc;
+font-weight:bold;
 }
 
-/* CỤC EVENT */
 #eventCircle{
-    width:62px;
-    height:62px;
-    margin:15px auto;
-    border-radius:50%;
-    overflow:hidden;
-    border:3px solid #00ff66;
-    background:#000;
-    cursor:pointer;
+width:62px;
+height:62px;
+margin:15px auto;
+border-radius:50%;
+overflow:hidden;
+border:3px solid #00ff66;
+background:#000;
+cursor:pointer;
 }
 
 #eventCircle img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
+width:100%;
+height:100%;
+object-fit:cover;
 }
 
-/* OVERLAY EVENT */
 .overlay{
-    position:fixed;
-    inset:0;
-    display:none;
-    justify-content:center;
-    align-items:center;
-    background:rgba(0,0,0,.88);
-    z-index:10000;
-    padding:15px;
+position:fixed;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,.88);
+z-index:10000;
+padding:15px;
 }
 
 .event-panel{
-    width:100%;
-    max-width:420px;
-    max-height:94vh;
-    overflow:auto;
-    background:#141c25;
-    border:3px solid #00ff66;
-    border-radius:20px;
-    padding:20px;
-    text-align:center;
+width:100%;
+max-width:420px;
+max-height:94vh;
+overflow:auto;
+background:#141c25;
+border:3px solid #00ff66;
+border-radius:20px;
+padding:20px;
+text-align:center;
 }
 
 .event-panel h2{
-    color:#00ff66;
-    margin-bottom:12px;
+color:#00ff66;
+margin-bottom:12px;
 }
 
 .event-panel img{
-    width:120px;
-    height:120px;
-    object-fit:cover;
-    border-radius:15px;
-    border:3px solid white;
-    margin:12px auto;
+width:120px;
+height:120px;
+object-fit:cover;
+border-radius:15px;
+border:3px solid white;
+margin:12px auto;
 }
 
 .event-x2{
-    color:#ffd000;
-    font-size:24px;
-    font-weight:bold;
+color:#ffd000;
+font-size:24px;
+font-weight:bold;
+}
+
+.event-play{
+width:100%;
+padding:13px;
+margin-top:15px;
+background:#00a844;
+color:white;
+border:0;
+border-radius:12px;
+font-weight:bold;
 }
 
 .close{
-    width:100%;
-    padding:12px;
-    margin-top:12px;
-    background:#333;
-    color:white;
-    border:0;
-    border-radius:12px;
-    font-weight:bold;
+width:100%;
+padding:12px;
+margin-top:12px;
+background:#333;
+color:white;
+border:0;
+border-radius:12px;
+font-weight:bold;
+}
+
+#playRewardOverlay{
+position:fixed;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,.82);
+z-index:20000;
+padding:15px;
+}
+
+.play-reward-box{
+width:100%;
+max-width:400px;
+background:#151515;
+border:3px solid #ffd000;
+border-radius:20px;
+padding:25px 18px;
+text-align:center;
+}
+
+.play-reward-box h2{
+color:#ffd000;
+font-size:22px;
+line-height:1.5;
+}
+
+.play-reward-box p{
+margin-top:15px;
+color:#00ff66;
+font-size:22px;
+font-weight:bold;
+}
+
+.reward-close{
+width:100%;
+margin-top:20px;
+padding:12px;
+background:#1565c0;
+border:0;
+border-radius:12px;
+color:white;
+font-weight:bold;
 }
 </style>
 </head>
 
 <body>
 
-<!-- KHUNG UPDATE -->
 <div id="updateScreen">
 
-    <div class="update-box">
+<div class="update-box">
 
-        <h2>THÔNG BÁO UPDATE</h2>
+<h2>THÔNG BÁO UPDATE</h2>
 
-        <div class="update-text">
-            HIỆN TẠI GAME ĐANG UPDATE
-            <br><br>
+<div class="update-text">
+HIỆN TẠI GAME ĐANG UPDATE
+<br><br>
 
-            PHIÊN BẢN:
-            <b>1.1.1(1.01.13.39)</b>
+PHIÊN BẢN:
+<b>1.1.1(1.01.13.39)</b>
 
-            <br><br>
+<br><br>
 
-            VUI LÒNG ĐỢI UPDATE
-        </div>
-
-        <div class="update-event">
-            SỰ KIỆN MỚI X2 TIỀN
-            <br>
-            VÀ HÌNH MỚI
-            <br><br>
-            VUI LÒNG ĐỢI
-        </div>
-
-        <!-- ĐẾM NGƯỢC 20 GIỜ -->
-        <div class="update-countdown" id="updateCountdown">
-            20:00:00
-        </div>
-
-        <div class="update-footer">
-            ©KML ©LATHINH1.5
-            <br>
-            ©TÁC GIẢ: KML
-            <br>
-            LH:0783398951
-            <br>
-            ADMIN
-        </div>
-
-    </div>
-
+VUI LÒNG ĐỢI UPDATE
 </div>
 
+<div class="update-event">
+SỰ KIỆN MỚI X2 TIỀN
+<br>
+VÀ HÌNH MỚI
+<br><br>
+VUI LÒNG ĐỢI
+</div>
 
-<!-- TIỀN -->
+<div
+class="update-countdown"
+id="updateCountdown">
+20
+</div>
+
+<div class="update-footer">
+©KML ©LATHINH1.5
+<br>
+©TÁC GIẢ: KML
+<br>
+LH:0783398951
+<br>
+ADMIN
+</div>
+
+</div>
+</div>
+
+<button id="updateButton">
+UPDATE
+</button>
+
+<div id="loadingOverlay">
+
+<div class="loading-box">
+
+<h2>
+ĐANG CẬP NHẬT DỮ LIỆU
+</h2>
+
+<p>
+VUI LÒNG ĐỢI
+</p>
+
+<div class="loading-bar">
+<div id="loadingProgress"></div>
+</div>
+
+<div id="loadingPercent">
+0%
+</div>
+
+</div>
+</div>
+
 <div class="top-money">
-    TIỀN
-    <div class="money" id="money">0</div>
+
+TIỀN
+
+<div
+class="money"
+id="money">
+0
 </div>
 
+</div>
 
-<!-- GAME -->
 <div id="game">
 
-    <div class="mission-title" id="missionTitle">
-        NHIỆM VỤ
-    </div>
+<div
+class="mission-title"
+id="missionTitle">
+NHIỆM VỤ
+</div>
 
-    <div class="mission-image">
-        <img id="missionImage" alt="">
-    </div>
+<div class="mission-image">
 
-    <div class="grid" id="gameGrid"></div>
-
-    <div class="message" id="gameMessage"></div>
-
-    <div class="countdown" id="gameCountdown"></div>
-
-    <button id="restartBtn" class="action">
-        CHƠI LẠI
-    </button>
-
-    <!-- TẤT CẢ HÌNH -->
-    <button id="collectionBtn">
-        📚 TẤT CẢ HÌNH NHIỆM VỤ
-    </button>
-
-    <!-- CỤC EVENT NẰM DƯỚI -->
-    <div id="eventCircle">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMfHFDZfYpneelZKjyIGv9LYamhfwBBYOG4mSj0FDJ9w&s=10">
-    </div>
+<img
+id="missionImage"
+alt="">
 
 </div>
 
+<div
+class="grid"
+id="gameGrid">
+</div>
 
-<!-- EVENT -->
-<div class="overlay" id="eventOverlay">
+<div
+class="message"
+id="gameMessage">
+</div>
 
-    <div class="event-panel">
+<div
+class="countdown"
+id="gameCountdown">
+</div>
 
-        <h2>EVENT X2 TIỀN</h2>
+<button
+id="restartBtn"
+class="action">
+CHƠI LẠI
+</button>
 
-        <div class="event-x2">
-            X2 TIỀN
-        </div>
+<button id="collectionBtn">
+📚 TẤT CẢ HÌNH NHIỆM VỤ
+</button>
 
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMfHFDZfYpneelZKjyIGv9LYamhfwBBYOG4mSj0FDJ9w&s=10">
+<div id="eventCircle">
 
-        <p>
-            EVENT ĐANG UPDATE
-            <br><br>
-            SỰ KIỆN MỚI SẮP RA MẮT
-            <br>
-            HÌNH MỚI + X2 TIỀN
-        </p>
-
-        <div class="update-countdown" id="eventCountdown">
-            20:00:00
-        </div>
-
-        <button class="close" id="closeEvent">
-            ĐÓNG
-        </button>
-
-    </div>
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMfHFDZfYpneelZKjyIGv9LYamhfwBBYOG4mSj0FDJ9w&s=10">
 
 </div>
 
+</div>
+
+<div
+class="overlay"
+id="eventOverlay">
+
+<div class="event-panel">
+
+<h2>
+EVENT X2 TIỀN
+</h2>
+
+<div class="event-x2">
+X2 TIỀN
+</div>
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMfHFDZfYpneelZKjyIGv9LYamhfwBBYOG4mSj0FDJ9w&s=10">
+
+<p>
+EVENT X2 TIỀN
+<br><br>
+THAM GIA EVENT ĐỂ NHẬN X2 TIỀN
+<br>
+SAI TRONG EVENT SẼ RESET NGAY
+</p>
+
+<button
+class="event-play"
+id="playEvent">
+🎪 CHƠI EVENT
+</button>
+
+<button
+class="close"
+id="closeEvent">
+ĐÓNG
+</button>
+
+</div>
+</div>
+
+<div
+id="playRewardOverlay">
+
+<div class="play-reward-box">
+
+<h2>
+🎉 CHÚC MỪNG!
+<br>
+BẠN NHẬN ĐƯỢC PHẦN THƯỞNG
+<br>
+THỜI GIAN CHƠI !
+</h2>
+
+<p id="playRewardMoney">
++10 TIỀN
+</p>
+
+<button
+class="reward-close"
+id="closeReward">
+NHẬN
+</button>
+
+</div>
+</div>
 
 <script>
 
 /* =========================
-   TIỀN
+TIỀN
 ========================= */
 
-let money = Number(
-    localStorage.getItem("KML_MONEY") || 0
+let money=Number(
+localStorage.getItem("KML_MONEY")||0
 );
 
 function updateMoney(){
 
-    document.getElementById("money").textContent = money;
+document.getElementById("money").textContent=money;
 
-    localStorage.setItem(
-        "KML_MONEY",
-        money
-    );
+localStorage.setItem(
+"KML_MONEY",
+money
+);
+
 }
 
 
 /* =========================
-   ẢNH NHIỆM VỤ
+DANH SÁCH HÌNH
 ========================= */
 
-const images = [
+const images=[
 
 {
 name:"SIS SEVEN",
@@ -493,443 +690,743 @@ url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdXpha5K4xlKYLPSl3Fq4
 {
 name:"MÈO Combine",
 url:"https://drive.google.com/uc?export=view&id=1I5oq3hHZ5GnEwX5xYyx2OIH0uPTI-y_g"
+},
+
+{
+name:"KONOSUBA",
+url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiap4wZbMp2fZysJXawwZUq7nzp33rVMO6HWe15v0clg&s=10"
 }
 
 ];
 
-
-const COVER_IMAGE =
+const COVER_IMAGE=
 "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQe1JoxM01bfqqBAoVx4p6Qm5AqRrxYeAFmmssJ_tRvng&s=10";
 
 
-let currentMission;
-
-let gameLocked = false;
-
-let countdownTimer = null;
+let currentMission=null;
+let gameLocked=false;
+let countdownTimer=null;
+let eventMode=false;
 
 
 /* =========================
-   RANDOM
+RANDOM
 ========================= */
 
 function randomItem(arr){
 
-    return arr[
-        Math.floor(
-            Math.random()*arr.length
-        )
-    ];
+return arr[
+Math.floor(
+Math.random()*arr.length
+)
+];
 
 }
 
-
 function shuffle(arr){
 
-    arr = [...arr];
+arr=[...arr];
 
-    for(
-        let i=arr.length-1;
-        i>0;
-        i--
-    ){
+for(
+let i=arr.length-1;
+i>0;
+i--
+){
 
-        let j =
-            Math.floor(
-                Math.random()*(i+1)
-            );
+let j=Math.floor(
+Math.random()*(i+1)
+);
 
-        [
-            arr[i],
-            arr[j]
-        ] = [
-            arr[j],
-            arr[i]
-        ];
+[arr[i],arr[j]]=
+[arr[j],arr[i]];
 
-    }
+}
 
-    return arr;
+return arr;
 
 }
 
 
 /* =========================
-   GAME
+GAME
 ========================= */
 
 function newGame(){
 
-    if(countdownTimer){
+if(countdownTimer){
 
-        clearInterval(countdownTimer);
-
-        countdownTimer=null;
-
-    }
-
-    gameLocked=false;
-
-    document.getElementById(
-        "gameCountdown"
-    ).textContent="";
-
-    document.getElementById(
-        "gameMessage"
-    ).textContent="";
-
-    document.getElementById(
-        "restartBtn"
-    ).style.display="none";
-
-
-    currentMission =
-        randomItem(images);
-
-
-    document.getElementById(
-        "missionTitle"
-    ).textContent =
-        "NHIỆM VỤ: "+
-        currentMission.name;
-
-
-    document.getElementById(
-        "missionImage"
-    ).src =
-        currentMission.url;
-
-
-    const opts =
-        shuffle([
-            currentMission,
-            ...shuffle(
-                images.filter(
-                    x =>
-                    x.url !==
-                    currentMission.url
-                )
-            ).slice(0,5)
-        ]);
-
-
-    const grid =
-        document.getElementById(
-            "gameGrid"
-        );
-
-    grid.innerHTML="";
-
-
-    opts.forEach(item => {
-
-        let b =
-            document.createElement(
-                "div"
-            );
-
-        b.className="choice";
-
-
-        let img =
-            document.createElement(
-                "img"
-            );
-
-        img.className="real-image";
-
-        img.src=item.url;
-
-
-        let cover =
-            document.createElement(
-                "img"
-            );
-
-        cover.className="cover";
-
-        cover.src=COVER_IMAGE;
-
-
-        b.append(
-            img,
-            cover
-        );
-
-
-        b.onclick =
-            () => choose(b,item);
-
-
-        grid.appendChild(b);
-
-    });
+clearInterval(countdownTimer);
+countdownTimer=null;
 
 }
 
+gameLocked=false;
 
-/* =========================
-   CHỌN HÌNH
-========================= */
+document.getElementById(
+"gameCountdown"
+).textContent="";
 
-function choose(box,item){
+document.getElementById(
+"gameMessage"
+).textContent="";
 
-    if(
-        gameLocked ||
-        box.classList.contains("open")
-    )
-        return;
-
-
-    box.classList.add("open");
+document.getElementById(
+"restartBtn"
+).style.display="none";
 
 
-    if(
-        item.url ===
-        currentMission.url
-    ){
-
-        gameLocked=true;
-
-        box.classList.add(
-            "correct"
-        );
-
-        money += 30;
-
-        updateMoney();
-
-
-        document.getElementById(
-            "gameMessage"
-        ).innerHTML =
-        '<span class="green">'+
-        'CHÍNH XÁC! +30 TIỀN'+
-        '</span>';
-
-
-        setTimeout(
-            newGame,
-            1800
-        );
-
-    }
-
-    else{
-
-        gameLocked=true;
-
-        box.classList.add(
-            "wrong"
-        );
-
-
-        document.getElementById(
-            "gameMessage"
-        ).innerHTML =
-        '<span class="red">'+
-        'SAI! HẾT LƯỢT'+
-        '</span>';
-
-
-        let seconds=10;
-
-
-        const cd =
-            document.getElementById(
-                "gameCountdown"
-            );
-
-
-        cd.textContent =
-            "CHƠI LẠI SAU: "+
-            seconds+
-            " GIÂY";
-
-
-        countdownTimer =
-            setInterval(() => {
-
-                seconds--;
-
-
-                if(seconds>0){
-
-                    cd.textContent =
-                        "CHƠI LẠI SAU: "+
-                        seconds+
-                        " GIÂY";
-
-                }
-                else{
-
-                    clearInterval(
-                        countdownTimer
-                    );
-
-                    countdownTimer=null;
-
-                    cd.textContent =
-                        "ĐÃ CÓ THỂ CHƠI LẠI";
-
-
-                    document.getElementById(
-                        "restartBtn"
-                    ).style.display =
-                        "block";
-
-                }
-
-            },1000);
-
-    }
-
-}
+currentMission=randomItem(images);
 
 
 document.getElementById(
-    "restartBtn"
-).onclick=()=>{
-
-    if(!countdownTimer)
-        newGame();
-
-};
-
-
-/* =========================
-   EVENT
-========================= */
-
-document.getElementById(
-    "eventCircle"
-).onclick=()=>{
-
-    document.getElementById(
-        "eventOverlay"
-    ).style.display="flex";
-
-};
+"missionTitle"
+).textContent=
+"NHIỆM VỤ: "+
+currentMission.name;
 
 
 document.getElementById(
-    "closeEvent"
-).onclick=()=>{
-
-    document.getElementById(
-        "eventOverlay"
-    ).style.display="none";
-
-};
+"missionImage"
+).src=
+currentMission.url;
 
 
-/* =========================
-   20 GIỜ COUNTDOWN
-========================= */
+const opts=shuffle([
 
-const UPDATE_TIME_KEY =
-    "KML_UPDATE_END";
+currentMission,
 
+...shuffle(
+images.filter(
+x=>x.url!==currentMission.url
+)
+).slice(0,5)
 
-let updateEnd =
-    Number(
-        localStorage.getItem(
-            UPDATE_TIME_KEY
-        ) || 0
-    );
+]);
 
 
-if(!updateEnd){
-
-    updateEnd =
-        Date.now() +
-        20*60*60*1000;
-
-    localStorage.setItem(
-        UPDATE_TIME_KEY,
-        updateEnd
-    );
-
-}
-
-
-function updateCountdown(){
-
-    let remaining =
-        Math.max(
-            0,
-            updateEnd -
-            Date.now()
-        );
-
-
-    let totalSeconds =
-        Math.floor(
-            remaining/1000
-        );
-
-
-    let hours =
-        Math.floor(
-            totalSeconds/3600
-        );
-
-
-    let minutes =
-        Math.floor(
-            (totalSeconds%3600)/60
-        );
-
-
-    let seconds =
-        totalSeconds%60;
-
-
-    let text =
-        String(hours).padStart(2,"0")+
-        ":"+
-        String(minutes).padStart(2,"0")+
-        ":"+
-        String(seconds).padStart(2,"0");
-
-
-    document.getElementById(
-        "updateCountdown"
-    ).textContent=text;
-
-
-    document.getElementById(
-        "eventCountdown"
-    ).textContent=text;
-
-
-    if(remaining<=0){
-
-        document.getElementById(
-            "updateCountdown"
-        ).textContent =
-            "UPDATE HOÀN TẤT";
-
-        document.getElementById(
-            "eventCountdown"
-        ).textContent =
-            "EVENT ĐÃ BẮT ĐẦU";
-
-    }
-
-}
-
-
-setInterval(
-    updateCountdown,
-    1000
+const grid=
+document.getElementById(
+"gameGrid"
 );
 
-updateCountdown();
+grid.innerHTML="";
+
+
+opts.forEach(item=>{
+
+let b=
+document.createElement("div");
+
+b.className="choice";
+
+
+let img=
+document.createElement("img");
+
+img.className="real-image";
+img.src=item.url;
+
+
+let cover=
+document.createElement("img");
+
+cover.className="cover";
+cover.src=COVER_IMAGE;
+
+
+b.append(img,cover);
+
+
+b.onclick=()=>{
+choose(b,item,false);
+};
+
+
+grid.appendChild(b);
+
+});
+
+}
 
 
 /* =========================
-   KHỞI ĐỘNG
+CHỌN HÌNH
+========================= */
+
+function choose(box,item,isEvent){
+
+if(
+gameLocked||
+box.classList.contains("open")
+)
+return;
+
+
+box.classList.add("open");
+
+
+if(
+item.url===currentMission.url
+){
+
+gameLocked=true;
+
+box.classList.add("correct");
+
+
+let reward=isEvent?60:30;
+
+money+=reward;
+
+updateMoney();
+
+
+document.getElementById(
+"gameMessage"
+).innerHTML=
+'<span class="green">'+
+"CHÍNH XÁC! +"+
+reward+
+" TIỀN"+
+"</span>";
+
+
+setTimeout(()=>{
+
+if(isEvent){
+closeEvent();
+}
+
+newGame();
+
+},1800);
+
+}
+
+else{
+
+gameLocked=true;
+
+box.classList.add("wrong");
+
+
+document.getElementById(
+"gameMessage"
+).innerHTML=
+'<span class="red">'+
+"SAI! HẾT LƯỢT"+
+"</span>";
+
+
+/* EVENT SAI = RESET NGAY */
+
+if(isEvent){
+
+setTimeout(()=>{
+
+closeEvent();
+
+newGame();
+
+},500);
+
+return;
+
+}
+
+
+/* GAME THƯỜNG SAI = 10 GIÂY */
+
+let seconds=10;
+
+const cd=
+document.getElementById(
+"gameCountdown"
+);
+
+cd.textContent=
+"CHƠI LẠI SAU: "+
+seconds+
+" GIÂY";
+
+
+countdownTimer=
+setInterval(()=>{
+
+seconds--;
+
+if(seconds>0){
+
+cd.textContent=
+"CHƠI LẠI SAU: "+
+seconds+
+" GIÂY";
+
+}
+else{
+
+clearInterval(
+countdownTimer
+);
+
+countdownTimer=null;
+
+cd.textContent=
+"ĐÃ CÓ THỂ CHƠI LẠI";
+
+
+document.getElementById(
+"restartBtn"
+).style.display=
+"block";
+
+}
+
+},1000);
+
+}
+
+}
+
+
+/* =========================
+CHƠI LẠI
+========================= */
+
+document.getElementById(
+"restartBtn"
+).onclick=()=>{
+
+if(!countdownTimer){
+
+newGame();
+
+}
+
+};
+
+
+/* =========================
+EVENT
+========================= */
+
+document.getElementById(
+"eventCircle"
+).onclick=()=>{
+
+document.getElementById(
+"eventOverlay"
+).style.display=
+"flex";
+
+};
+
+
+document.getElementById(
+"closeEvent"
+).onclick=()=>{
+
+closeEvent();
+
+};
+
+
+function closeEvent(){
+
+eventMode=false;
+
+document.getElementById(
+"eventOverlay"
+).style.display=
+"none";
+
+}
+
+
+/* =========================
+CHƠI EVENT
+========================= */
+
+document.getElementById(
+"playEvent"
+).onclick=()=>{
+
+eventMode=true;
+
+document.getElementById(
+"eventOverlay"
+).style.display=
+"none";
+
+startEventGame();
+
+};
+
+
+function startEventGame(){
+
+gameLocked=false;
+
+document.getElementById(
+"gameMessage"
+).textContent="";
+
+
+currentMission=randomItem(images);
+
+
+document.getElementById(
+"missionTitle"
+).textContent=
+"🎪 EVENT: "+
+currentMission.name;
+
+
+document.getElementById(
+"missionImage"
+).src=
+currentMission.url;
+
+
+const opts=shuffle([
+
+currentMission,
+
+...shuffle(
+images.filter(
+x=>x.url!==currentMission.url
+)
+).slice(0,5)
+
+]);
+
+
+const grid=
+document.getElementById(
+"gameGrid"
+);
+
+grid.innerHTML="";
+
+
+opts.forEach(item=>{
+
+let b=
+document.createElement("div");
+
+b.className="choice";
+
+
+let img=
+document.createElement("img");
+
+img.className="real-image";
+img.src=item.url;
+
+
+let cover=
+document.createElement("img");
+
+cover.className="cover";
+cover.src=COVER_IMAGE;
+
+
+b.append(img,cover);
+
+
+b.onclick=()=>{
+choose(b,item,true);
+};
+
+
+grid.appendChild(b);
+
+});
+
+}
+
+
+/* =========================
+THƯỞNG THỜI GIAN CHƠI
+10 - 30 PHÚT
+========================= */
+
+const PLAY_REWARD_END=
+"KML_PLAY_REWARD_END";
+
+const PLAY_REWARD_GIVEN=
+"KML_PLAY_REWARD_GIVEN";
+
+let rewardEnd=
+Number(
+localStorage.getItem(
+PLAY_REWARD_END
+)||0
+);
+
+let rewardGiven=
+localStorage.getItem(
+PLAY_REWARD_GIVEN
+)==="1";
+
+
+if(!rewardEnd){
+
+const minutes=
+Math.floor(
+Math.random()*21
+)+10;
+
+rewardEnd=
+Date.now()+
+minutes*60*1000;
+
+localStorage.setItem(
+PLAY_REWARD_END,
+rewardEnd
+);
+
+}
+
+setInterval(()=>{
+
+if(
+!rewardGiven &&
+Date.now()>=rewardEnd
+){
+
+rewardGiven=true;
+
+localStorage.setItem(
+PLAY_REWARD_GIVEN,
+"1"
+);
+
+
+const reward=
+Math.floor(
+Math.random()*21
+)+10;
+
+
+money+=reward;
+
+updateMoney();
+
+
+document.getElementById(
+"playRewardMoney"
+).textContent=
+"+"+
+reward+
+" TIỀN";
+
+
+document.getElementById(
+"playRewardOverlay"
+).style.display=
+"flex";
+
+}
+
+},1000);
+
+
+document.getElementById(
+"closeReward"
+).onclick=()=>{
+
+document.getElementById(
+"playRewardOverlay"
+).style.display=
+"none";
+
+};
+
+
+/* =========================
+UPDATE CHỈ HIỆN 1 LẦN
+========================= */
+
+const UPDATE_DONE_KEY=
+"KML_UPDATE_DONE";
+
+
+let updateDone=
+localStorage.getItem(
+UPDATE_DONE_KEY
+)==="1";
+
+
+const updateScreen=
+document.getElementById(
+"updateScreen"
+);
+
+const updateButton=
+document.getElementById(
+"updateButton"
+);
+
+const loadingOverlay=
+document.getElementById(
+"loadingOverlay"
+);
+
+const updateCountdown=
+document.getElementById(
+"updateCountdown"
+);
+
+
+if(updateDone){
+
+updateScreen.style.display=
+"none";
+
+updateButton.style.display=
+"none";
+
+}
+else{
+
+updateScreen.style.display=
+"flex";
+
+
+let updateEnd=
+Date.now()+20000;
+
+
+function update20Seconds(){
+
+const remaining=
+Math.max(
+0,
+updateEnd-Date.now()
+);
+
+
+const seconds=
+Math.ceil(
+remaining/1000
+);
+
+
+updateCountdown.textContent=
+seconds;
+
+
+if(remaining<=0){
+
+updateCountdown.textContent=
+"0";
+
+
+updateScreen.style.display=
+"none";
+
+
+updateButton.style.display=
+"block";
+
+
+clearInterval(updateTimer);
+
+}
+
+}
+
+
+update20Seconds();
+
+
+const updateTimer=
+setInterval(
+update20Seconds,
+100
+);
+
+
+/* =========================
+LOADING 2 PHÚT
+========================= */
+
+updateButton.onclick=()=>{
+
+updateButton.style.display=
+"none";
+
+loadingOverlay.style.display=
+"flex";
+
+
+let start=
+Date.now();
+
+const duration=
+2*60*1000;
+
+
+function loading(){
+
+let elapsed=
+Date.now()-start;
+
+
+let percent=
+Math.min(
+100,
+Math.floor(
+elapsed/duration*100
+)
+);
+
+
+document.getElementById(
+"loadingProgress"
+).style.width=
+percent+"%";
+
+
+document.getElementById(
+"loadingPercent"
+).textContent=
+percent+"%";
+
+
+if(percent>=100){
+
+loadingOverlay.style.display=
+"none";
+
+
+localStorage.setItem(
+UPDATE_DONE_KEY,
+"1"
+);
+
+}
+else{
+
+requestAnimationFrame(
+loading
+);
+
+}
+
+}
+
+
+loading();
+
+};
+
+}
+
+
+/* =========================
+KHỞI ĐỘNG
 ========================= */
 
 updateMoney();
@@ -939,4 +1436,4 @@ newGame();
 </script>
 
 </body>
-         </html>
+    </html>
